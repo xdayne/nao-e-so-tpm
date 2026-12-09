@@ -1,0 +1,26 @@
+{
+  "name": "nao-e-so-tpm",
+  "version": "0.1.0",
+  "description": "Diário de sintomas e atlas aberto que ajudam a reconhecer quadros confundidos com TPM, com catálogo codificado (HPO, CIAP-2, CID-11) e fontes.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4175",
+    "test": "vitest run",
+    "typecheck": "tsc",
+    "exportar": "node --experimental-strip-types scripts/exportar.ts",
+    "ia": "node --experimental-strip-types src/ia/servidor.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0"
+  }
+}

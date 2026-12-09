@@ -1,0 +1,147 @@
+# Não é só TPM
+
+> Cólica que não passa, humor que vira do avesso, cansaço que não melhora.
+> Muita coisa que chamam de "TPM" tem outro nome, e tem tratamento.
+
+Atlas aberto e diário de sintomas que ajudam a reconhecer quadros que se confundem com TPM
+ou "mudança de humor" e dizem **o que fazer depois**. Por trás, um **catálogo codificado e
+aberto**: cada sintoma tem código internacional (HPO) e o código que a UBS usa (CIAP-2), e cada
+regra aponta a diretriz de onde veio.
+
+**Não é diagnóstico.** O app organiza o que a pessoa sente para encurtar o caminho até o cuidado.
+
+| Início | Atlas | Resumo para a consulta |
+|---|---|---|
+| ![Início](docs/inicio.png) | ![Atlas](docs/atlas.png) | ![Resumo](docs/resumo.png) |
+
+## O problema
+
+- No mundo, o diagnóstico de endometriose demora em média 7 anos. Cólica forte é tratada como normal.
+- O TDPM afeta de 1,8% a 5,8% das mulheres que menstruam (DSM-5-TR) e costuma ser chamado de "TPM forte".
+- Tireoide, falta de ferro, SOP e perimenopausa dão cansaço, irritação e tristeza, e são lidos como estresse.
+- O que separa esses quadros é **quando** os sintomas aparecem no ciclo e **com quais outros**.
+  Quase ninguém registra isso.
+
+## Três portas, um catálogo
+
+1. **Atlas (educação):** página em linguagem simples para cada quadro e cada sintoma: por que se confunde,
+   o que fazer, onde procurar no SUS, fontes. Sem login. Serve para escola, agente comunitário,
+   estudante e qualquer pessoa.
+2. **Diário (uso pessoal):** 1 minuto por dia. Fica **só no aparelho** (localStorage), com cópia de segurança
+   em arquivo.
+3. **Resumo para a consulta:** mapa dos ciclos, hipóteses para conversar com o porquê e a fonte,
+   e lista de sintomas com códigos HPO e CIAP-2. Imprime ou vira PDF.
+
+Acessibilidade: nota 100/100 em todas as páginas na auditoria do
+[Acessível](https://github.com/xdayne/acessivel) (axe-core, WCAG); botão "Ouvir esta página" (voz do
+próprio aparelho); funciona sem internet depois da primeira visita; navegação por teclado; versão para
+impressão.
+
+## O catálogo (`catalogo/`)
+
+Os catálogos públicos de fenótipo foram o ponto de partida. Na versão oficial do HPO (2026-09-01),
+os **códigos de sintoma** cobrem bem a saúde da mulher, mas as **ligações sintoma → doença** são de doenças
+raras: endometriose tem 5 anotações, SOP tem 7 e TDPM não tem nenhuma. Orphanet é só de doenças raras e o
+OMIM é de genética. Este projeto preenche esse vão para as condições comuns.
+
+| Arquivo | Conteúdo |
+|---|---|
+| `sintomas.json` | 38 sintomas: nome simples, termo técnico, **HPO**, **CIAP-2**, grupo, explicação |
+| `quadros.json` | 10 quadros: sinais com peso (1 a 3) e marcação de sinal principal, padrão no ciclo, faixa etária, modificadores por idade, próximos passos, onde procurar, **fontes** |
+| `alarmes.json` | 7 sinais de alarme com urgência (agora, hoje, nos próximos dias) |
+| `hpo-rotulos.json` | rótulos oficiais dos códigos HPO usados, com a versão; os testes conferem cada código |
+| `anotacoes.tsv` | exportação no estilo do `phenotype.hpoa`, para outros projetos e pesquisa |
+
+Quadros da primeira versão: TDPM; piora pré-menstrual de depressão ou ansiedade; endometriose;
+adenomiose ou mioma; SOP; hipotireoidismo; hipertireoidismo; falta de ferro por sangramento intenso;
+perimenopausa; insuficiência ovariana prematura.
+
+Fontes principais: CID-11 (OMS), DSM-5-TR, ESHRE Endometriosis 2022, Diretriz Internacional de SOP 2023,
+NICE NG88 (sangramento intenso), NICE NG23 (menopausa), NICE NG145 (tireoide), STRAW+10,
+PSST validado no Brasil (Câmara et al., 2017), questionário WERF EPHect em português (RBGO, 2025).
+Códigos CID-11 marcados "a conferir" ainda serão checados na API da OMS.
+
+## Como as hipóteses são montadas (`src/motor/`)
+
+Regras fixas, sem IA e sem porcentagem:
+
+1. **Ciclos:** um ciclo começa no 1º dia com fluxo leve ou mais, depois de 10 dias sem sangrar.
+2. **Padrão no ciclo** de cada sintoma de humor (modelo do DSM-5-TR e do registro diário DRSP):
+   média na semana antes da menstruação contra a média do 4º ao 10º dia.
+   - *só pré-menstrual:* antes >= 1,5 e depois <= 0,5, com queda de 70% ou mais;
+   - *contínuo com piora:* presente depois (>= 1) e 30% mais forte antes.
+3. **Sinais derivados do ciclo:** sangramento intenso (2+ dias intensos ou mais de 7 dias), ciclo irregular
+   (menos de 21 dias, mais de 35, ou 45 nos 3 primeiros anos, ou variação de 7+ dias entre ciclos), sem menstruar
+   (mais de 90 dias). No 1º ano depois da primeira menstruação, irregularidade é esperada e não conta.
+4. **Pontuação por quadro:** soma dos pesos presentes dividida pelos pesos (sinais de apoio contam metade no
+   denominador), ajustada pela idade. Exige pelo menos um sinal principal.
+   "Vale conversar" a partir de 0,45; "fique de olho" a partir de 0,25.
+5. **Regras de idade e fase:** perimenopausa só a partir dos 40; antes disso, o mesmo quadro aponta
+   insuficiência ovariana prematura. SOP em adolescente exige ciclo irregular **e** sinal de androgênio.
+   Método hormonal desliga a análise de duração do ciclo. Gestação e pós-parto ficam fora do escopo.
+6. **Alarmes** passam na frente de tudo (CVV 188, SAMU 192, pronto-socorro, consulta em dias).
+
+Com menos de 2 ciclos completos, hipóteses que dependem do padrão aparecem como **preliminares**.
+
+## Onde entra a IA (`src/ia/`, opcional)
+
+"Descrever com suas palavras": a pessoa escreve "cólica que desce pra perna e dói pra evacuar" e o Claude
+(`claude-opus-5-5`) sugere os itens do diário.
+
+- A resposta é forçada por **JSON Schema** e os sintomas possíveis são um `enum` com os ids do catálogo:
+  a IA não consegue inventar sintoma nem doença.
+- Cada sugestão traz o **trecho exato** do relato; o código descarta a sugestão se o trecho não estiver no texto.
+- A pessoa **confirma** cada item antes de ir para o diário.
+- Se o relato descrever um sinal de alarme, ele é mostrado na hora.
+- Recusa do modelo: `fallbacks: "default"` tenta outro modelo no servidor; se ainda vier `refusal`, a tela pede
+  para marcar à mão.
+- **A IA nunca gera hipótese.** Quem decide é o motor de regras.
+
+O app funciona inteiro sem a IA. Para ligar:
+
+```bash
+ant auth login            # ou defina ANTHROPIC_API_KEY
+npm run ia                # servidor em http://localhost:8787
+VITE_IA_URL=http://localhost:8787 npm run dev
+```
+
+## Rodar
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm test           # 31 testes
+npm run typecheck
+npm run build      # site estático em dist/
+npm run exportar   # atualiza catalogo/anotacoes.tsv
+```
+
+## Testes
+
+- **Casos simulados** (`tests/avaliar.test.ts`), escritos a partir das diretrizes: TDPM, depressão que piora antes
+  da menstruação (não pode virar TDPM), endometriose, SOP em adulta e em adolescente, primeiro ano depois da
+  menarca, perimenopausa aos 47 contra insuficiência ovariana aos 35 com o mesmo diário, sangramento intenso
+  com cansaço, tireoide, diário sem nada, alarmes, gestação, método hormonal.
+- **Catálogo:** ids únicos, todo código HPO existe na versão oficial registrada, todo quadro tem sinal principal,
+  próximos passos e fonte, e o `.tsv` aberto está em dia.
+- **IA** com cliente falso: formato do pedido, `enum` do catálogo, id inventado e trecho falso descartados,
+  recusa, erro de rede, texto vazio ou longo.
+
+## Privacidade e ética
+
+- Dados de saúde são **dados sensíveis pela LGPD**. O diário não sai do aparelho.
+- O texto livre só vai para a IA se a função estiver ligada e a pessoa usar, sem nome, e não é guardado.
+- Validar com pacientes reais exige aprovação de **Comitê de Ética em Pesquisa (CEP)**. Esta versão foi
+  validada só com casos simulados. O próximo passo é a revisão clínica do catálogo por uma ginecologista
+  e por docentes do curso.
+
+## Próximos passos
+
+- Conferir os códigos CID-11 na API da OMS e incluir SNOMED CT.
+- Questionários dentro do app quando a licença permitir (PHQ-9, GAD-7).
+- Atlas em Libras e espanhol; material para impressão (cartaz de UBS, roteiro de aula).
+- Propor as anotações ao projeto HPO.
+
+## Licenças
+
+Código: MIT. Catálogo (`catalogo/`) e textos do atlas: CC BY 4.0.

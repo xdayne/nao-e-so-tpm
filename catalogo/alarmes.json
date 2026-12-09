@@ -1,0 +1,23 @@
+[
+  {"id": "pensamento_se_machucar", "pergunta": "Tem pensado em se machucar ou que seria melhor não estar viva?",
+   "mensagem": "Você não está sozinha. Ligue 188 (CVV, 24 horas, gratuito) ou fale pelo chat em cvv.org.br. Em risco imediato, ligue 192 (SAMU).",
+   "urgencia": "agora"},
+  {"id": "dor_subita_atraso", "pergunta": "Teve dor forte e súbita no pé da barriga com a menstruação atrasada ou teste de gravidez positivo?",
+   "mensagem": "Pode ser gravidez fora do útero. Procure um pronto-socorro agora ou ligue 192.",
+   "urgencia": "agora"},
+  {"id": "sangramento_desmaio", "pergunta": "Teve sangramento com tontura forte, desmaio ou coração muito acelerado?",
+   "mensagem": "Procure um pronto-socorro agora ou ligue 192.",
+   "urgencia": "agora"},
+  {"id": "febre_dor_pelvica", "pergunta": "Teve febre com dor no pé da barriga ou corrimento com cheiro forte?",
+   "mensagem": "Pode ser infecção pélvica. Procure atendimento hoje (UPA ou UBS).",
+   "urgencia": "hoje"},
+  {"id": "sangramento_pos_menopausa", "pergunta": "Teve qualquer sangramento depois de 12 meses sem menstruar (depois da menopausa)?",
+   "mensagem": "Sangramento depois da menopausa sempre precisa ser avaliado. Marque consulta nos próximos dias.",
+   "urgencia": "dias", "hpo": "HP:0100608", "ciap": "X12"},
+  {"id": "sangramento_pos_relacao", "pergunta": "Tem sangrado depois da relação sexual?",
+   "mensagem": "Sangramento depois da relação precisa ser avaliado e o preventivo deve estar em dia. Marque consulta nos próximos dias.",
+   "urgencia": "dias", "hpo": "HP:0034264", "ciap": "X13"},
+  {"id": "nodulo_mama", "pergunta": "Notou um caroço novo na mama ou na axila, ou saída de líquido pelo mamilo?",
+   "mensagem": "Marque consulta nos próximos dias para examinar. A maioria dos nódulos é benigna, mas todos precisam ser vistos.",
+   "urgencia": "dias", "ciap": "X19"}
+]

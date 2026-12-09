@@ -1,0 +1,120 @@
+/**
+ * Lê o diário e encontra os ciclos, a duração deles e o padrão dos sintomas por fase.
+ *
+ * Janelas usadas (modelo do DSM-5-TR e do DRSP):
+ * - pré-menstrual: os 7 dias antes do 1º dia da menstruação;
+ * - pós-menstrual: do 4º ao 10º dia do ciclo (a "semana depois").
+ */
+
+export interface Registro {
+  data: string; // AAAA-MM-DD
+  fluxo: number; // 0 nada, 1 escape, 2 leve, 3 moderado, 4 intenso
+  sintomas: Record<string, number>; // 0 a 3
+}
+
+export interface Ciclo {
+  inicio: string;
+  duracao: number | null; // dias até o próximo início (null no ciclo em andamento)
+  diasDeMenstruacao: number;
+  diasIntensos: number;
+}
+
+const DIA = 86_400_000;
+
+export function diasEntre(a: string, b: string): number {
+  return Math.round((Date.parse(b) - Date.parse(a)) / DIA);
+}
+
+export function somarDias(data: string, n: number): string {
+  return new Date(Date.parse(data) + n * DIA).toISOString().slice(0, 10);
+}
+
+function ordenar(registros: Registro[]): Registro[] {
+  return [...registros].sort((a, b) => a.data.localeCompare(b.data));
+}
+
+/** Um ciclo começa no 1º dia com fluxo >= 2 depois de pelo menos 10 dias sem fluxo >= 2. */
+export function encontrarCiclos(registros: Registro[]): Ciclo[] {
+  const r = ordenar(registros);
+  const inicios: string[] = [];
+  let ultimoSangramento: string | null = null;
+  for (const reg of r) {
+    if (reg.fluxo >= 2) {
+      if (ultimoSangramento === null || diasEntre(ultimoSangramento, reg.data) >= 10) {
+        inicios.push(reg.data);
+      }
+      ultimoSangramento = reg.data;
+    }
+  }
+  return inicios.map((inicio, i) => {
+    const proximo = inicios[i + 1];
+    const fim = proximo ?? "9999-12-31";
+    const doCiclo = r.filter((x) => x.data >= inicio && x.data < fim);
+    let diasDeMenstruacao = 0;
+    for (const x of doCiclo) {
+      if (diasEntre(inicio, x.data) > 14) break;
+      if (x.fluxo >= 1) diasDeMenstruacao = diasEntre(inicio, x.data) + 1;
+    }
+    return {
+      inicio,
+      duracao: proximo ? diasEntre(inicio, proximo) : null,
+      diasDeMenstruacao,
+      diasIntensos: doCiclo.filter((x) => x.fluxo >= 4).length,
+    };
+  });
+}
+
+export interface PadraoSintoma {
+  pre: number; // média 0-3 na semana antes
+  pos: number; // média 0-3 na semana depois
+  ciclosAvaliados: number;
+}
+
+/** Média do sintoma nas janelas pré e pós-menstrual, considerando só ciclos com as duas janelas registradas. */
+export function padraoPorFase(registros: Registro[], sintoma: string): PadraoSintoma {
+  const porData = new Map(registros.map((r) => [r.data, r]));
+  const ciclos = encontrarCiclos(registros);
+  const pres: number[] = [];
+  const poss: number[] = [];
+  let ciclosAvaliados = 0;
+  for (let i = 1; i < ciclos.length; i++) {
+    const anterior = ciclos[i - 1].inicio;
+    const inicio = ciclos[i].inicio;
+    const pre = intervalo(porData, somarDias(inicio, -7), 7, sintoma);
+    const pos = intervalo(porData, somarDias(anterior, 3), 7, sintoma);
+    if (pre.length >= 4 && pos.length >= 4) {
+      ciclosAvaliados++;
+      pres.push(...pre);
+      poss.push(...pos);
+    }
+  }
+  return { pre: media(pres), pos: media(poss), ciclosAvaliados };
+}
+
+function intervalo(porData: Map<string, Registro>, de: string, n: number, sintoma: string) {
+  const valores: number[] = [];
+  for (let i = 0; i < n; i++) {
+    const reg = porData.get(somarDias(de, i));
+    if (reg) valores.push(reg.sintomas[sintoma] ?? 0);
+  }
+  return valores;
+}
+
+function media(v: number[]): number {
+  return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0;
+}
+
+export type ClassePadrao = "luteo" | "continuo_com_piora" | "continuo" | "ausente" | "sem_dados";
+
+/**
+ * - luteo: forte antes (média >= 1,5) e quase sumido depois (<= 0,5), com queda de pelo menos 70%;
+ * - continuo_com_piora: presente depois (>= 1) e pelo menos 30% mais forte antes;
+ * - continuo: presente nas duas fases sem piora clara.
+ */
+export function classificarPadrao(p: PadraoSintoma): ClassePadrao {
+  if (p.ciclosAvaliados === 0) return "sem_dados";
+  if (p.pre < 1 && p.pos < 1) return "ausente";
+  if (p.pre >= 1.5 && p.pos <= 0.5 && p.pos <= p.pre * 0.3) return "luteo";
+  if (p.pos >= 1 && p.pre >= p.pos * 1.3) return "continuo_com_piora";
+  return "continuo";
+}

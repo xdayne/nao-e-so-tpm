@@ -1,0 +1,11 @@
+{
+  "name": "Não é só TPM",
+  "short_name": "Não é só TPM",
+  "description": "Atlas aberto e diário de sintomas para reconhecer quadros que se confundem com TPM.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fbf8f4",
+  "theme_color": "#5b2a86",
+  "icons": [{ "src": "icone.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
