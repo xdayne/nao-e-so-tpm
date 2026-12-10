@@ -59,7 +59,7 @@ perimenopausa; insuficiência ovariana prematura.
 Fontes principais: CID-11 (OMS), DSM-5-TR, ESHRE Endometriosis 2022, Diretriz Internacional de SOP 2023,
 NICE NG88 (sangramento intenso), NICE NG23 (menopausa), NICE NG145 (tireoide), STRAW+10,
 PSST validado no Brasil (Câmara et al., 2017), questionário WERF EPHect em português (RBGO, 2025).
-Códigos CID-11 marcados "a conferir" ainda serão checados na API da OMS.
+Os códigos CID-11 (versão MMS) foram conferidos um a um: TDPM GA34.41, endometriose GA10, adenomiose GA11, SOP 5A80.1, hipotireoidismo 5A00, tireotoxicose 5A02, anemia por perda de sangue 3A00.0, transtornos da menopausa e perimenopausa GA30, falência ovariana prematura GA30.6. A piora pré-menstrual de outro transtorno não tem código próprio.
 
 ## Como as hipóteses são montadas (`src/motor/`)
 
@@ -137,7 +137,7 @@ npm run exportar   # atualiza catalogo/anotacoes.tsv
 
 ## Próximos passos
 
-- Conferir os códigos CID-11 na API da OMS e incluir SNOMED CT.
+- Incluir SNOMED CT e checar os códigos automaticamente pela API da OMS a cada versão.
 - Questionários dentro do app quando a licença permitir (PHQ-9, GAD-7).
 - Atlas em Libras e espanhol; material para impressão (cartaz de UBS, roteiro de aula).
 - Propor as anotações ao projeto HPO.

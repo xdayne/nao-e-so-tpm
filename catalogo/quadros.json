@@ -3,37 +3,92 @@
     "id": "tdpm",
     "nome": "Transtorno disfórico pré-menstrual (TDPM)",
     "nome_simples": "TPM forte demais, que vira outro problema",
-    "cid11": {"codigo": "GA34.41", "conferido": true},
+    "cid11": {
+      "codigo": "GA34.41",
+      "conferido": true
+    },
     "ciap": "X09",
     "resumo": "Sintomas de humor fortes (irritação, tristeza, ansiedade, humor instável) que aparecem só na semana antes da menstruação, somem poucos dias depois que ela desce e atrapalham trabalho, estudo ou relações.",
     "por_que_confunde": "É tratado como 'TPM normal' ou 'frescura'. A diferença está na intensidade, no prejuízo e no padrão: some por completo na semana depois da menstruação.",
     "padrao": "luteo",
     "sinais": [
-      {"sintoma": "irritabilidade", "peso": 3, "essencial": true},
-      {"sintoma": "tristeza", "peso": 3, "essencial": true},
-      {"sintoma": "ansiedade", "peso": 3, "essencial": true},
-      {"sintoma": "oscilacao_humor", "peso": 3, "essencial": true},
-      {"sintoma": "perda_interesse", "peso": 1},
-      {"sintoma": "concentracao", "peso": 1},
-      {"sintoma": "cansaco", "peso": 1},
-      {"sintoma": "insonia", "peso": 1},
-      {"sintoma": "dor_mamas", "peso": 1},
-      {"sintoma": "inchaco", "peso": 1}
+      {
+        "sintoma": "irritabilidade",
+        "peso": 3,
+        "essencial": true
+      },
+      {
+        "sintoma": "tristeza",
+        "peso": 3,
+        "essencial": true
+      },
+      {
+        "sintoma": "ansiedade",
+        "peso": 3,
+        "essencial": true
+      },
+      {
+        "sintoma": "oscilacao_humor",
+        "peso": 3,
+        "essencial": true
+      },
+      {
+        "sintoma": "perda_interesse",
+        "peso": 1
+      },
+      {
+        "sintoma": "concentracao",
+        "peso": 1
+      },
+      {
+        "sintoma": "cansaco",
+        "peso": 1
+      },
+      {
+        "sintoma": "insonia",
+        "peso": 1
+      },
+      {
+        "sintoma": "dor_mamas",
+        "peso": 1
+      },
+      {
+        "sintoma": "inchaco",
+        "peso": 1
+      }
     ],
-    "faixa_etaria": {"min": 12, "max": 55},
+    "faixa_etaria": {
+      "min": 12,
+      "max": 55
+    },
     "modificadores": [],
-    "instrumentos": ["Registro diário por 2 ciclos (modelo DRSP)", "PSST, triagem validada no Brasil"],
+    "instrumentos": [
+      "Registro diário por 2 ciclos (modelo DRSP)",
+      "PSST, triagem validada no Brasil"
+    ],
     "proximos_passos": [
       "Continue o diário por pelo menos 2 ciclos: é o registro diário que confirma o padrão.",
       "Leve o relatório a um médico de família, ginecologista ou psiquiatra.",
       "Há tratamentos eficazes, com e sem remédio. Não precisa aguentar calada."
     ],
     "onde": "UBS (médico de família) ou ginecologia",
-    "prevalencia": {"texto": "1,8% a 5,8% das mulheres que menstruam, por ano", "fonte": "DSM-5-TR"},
+    "prevalencia": {
+      "texto": "1,8% a 5,8% das mulheres que menstruam, por ano",
+      "fonte": "DSM-5-TR"
+    },
     "fontes": [
-      {"titulo": "CID-11 GA34.41 Transtorno disfórico pré-menstrual (OMS)", "url": "https://icd.who.int/browse/2025-01/mms/pt"},
-      {"titulo": "DSM-5-TR: critérios do TDPM (exige registro diário prospectivo de 2 ciclos)", "url": null},
-      {"titulo": "Câmara et al. 2017. Validação do PSST no Brasil. Braz J Psychiatry 39(2)", "url": "https://scielo.br/j/rbp/a/Qp55dMv6tr7SKsLvvXjsYkQ/?lang=en"}
+      {
+        "titulo": "CID-11 GA34.41 Transtorno disfórico pré-menstrual (OMS)",
+        "url": "https://icd.who.int/browse/2025-01/mms/pt"
+      },
+      {
+        "titulo": "DSM-5-TR: critérios do TDPM (exige registro diário prospectivo de 2 ciclos)",
+        "url": null
+      },
+      {
+        "titulo": "Câmara et al. 2017. Validação do PSST no Brasil. Braz J Psychiatry 39(2)",
+        "url": "https://scielo.br/j/rbp/a/Qp55dMv6tr7SKsLvvXjsYkQ/?lang=en"
+      }
     ]
   },
   {
@@ -46,18 +101,51 @@
     "por_que_confunde": "Como piora antes da menstruação, parece TPM. Mas os sintomas não somem depois: continuam na primeira metade do ciclo, e o tratamento é outro.",
     "padrao": "continuo_com_piora",
     "sinais": [
-      {"sintoma": "tristeza", "peso": 3, "essencial": true},
-      {"sintoma": "ansiedade", "peso": 3, "essencial": true},
-      {"sintoma": "perda_interesse", "peso": 2, "essencial": true},
-      {"sintoma": "irritabilidade", "peso": 2},
-      {"sintoma": "oscilacao_humor", "peso": 2},
-      {"sintoma": "concentracao", "peso": 1},
-      {"sintoma": "insonia", "peso": 1},
-      {"sintoma": "cansaco", "peso": 1}
+      {
+        "sintoma": "tristeza",
+        "peso": 3,
+        "essencial": true
+      },
+      {
+        "sintoma": "ansiedade",
+        "peso": 3,
+        "essencial": true
+      },
+      {
+        "sintoma": "perda_interesse",
+        "peso": 2,
+        "essencial": true
+      },
+      {
+        "sintoma": "irritabilidade",
+        "peso": 2
+      },
+      {
+        "sintoma": "oscilacao_humor",
+        "peso": 2
+      },
+      {
+        "sintoma": "concentracao",
+        "peso": 1
+      },
+      {
+        "sintoma": "insonia",
+        "peso": 1
+      },
+      {
+        "sintoma": "cansaco",
+        "peso": 1
+      }
     ],
-    "faixa_etaria": {"min": 12, "max": 120},
+    "faixa_etaria": {
+      "min": 12,
+      "max": 120
+    },
     "modificadores": [],
-    "instrumentos": ["PHQ-9 (depressão)", "GAD-7 (ansiedade)"],
+    "instrumentos": [
+      "PHQ-9 (depressão)",
+      "GAD-7 (ansiedade)"
+    ],
     "proximos_passos": [
       "Procure a UBS e conte que os sintomas existem o mês todo e pioram antes da menstruação.",
       "Peça para aplicarem o PHQ-9 e o GAD-7, questionários curtos usados no SUS.",
@@ -66,63 +154,144 @@
     "onde": "UBS, e CAPS quando indicado",
     "prevalencia": null,
     "fontes": [
-      {"titulo": "DSM-5-TR: diferenciação entre TDPM e exacerbação pré-menstrual", "url": null}
+      {
+        "titulo": "DSM-5-TR: diferenciação entre TDPM e exacerbação pré-menstrual",
+        "url": null
+      }
     ]
   },
   {
     "id": "endometriose",
     "nome": "Endometriose",
     "nome_simples": "Cólica que não é normal",
-    "cid11": {"codigo": "GA10", "conferido": false},
+    "cid11": {
+      "codigo": "GA10",
+      "conferido": true
+    },
     "ciap": "X99",
     "resumo": "Tecido parecido com o do útero cresce fora dele e inflama. Dá cólica forte, dor na relação, dor para evacuar ou urinar no período, cansaço e pode dificultar a gravidez.",
     "por_que_confunde": "Cólica forte é tratada como normal. No mundo, o diagnóstico demora em média 7 anos.",
     "padrao": "qualquer",
     "sinais": [
-      {"sintoma": "colica", "peso": 3, "essencial": true},
-      {"sintoma": "dor_relacao", "peso": 3, "essencial": true},
-      {"sintoma": "dor_evacuar", "peso": 3, "essencial": true},
-      {"sintoma": "dor_urinar", "peso": 2},
-      {"sintoma": "dor_pelvica", "peso": 2, "essencial": true},
-      {"sintoma": "dificuldade_engravidar", "peso": 2},
-      {"sintoma": "cansaco", "peso": 1},
-      {"sintoma": "inchaco", "peso": 1}
+      {
+        "sintoma": "colica",
+        "peso": 3,
+        "essencial": true
+      },
+      {
+        "sintoma": "dor_relacao",
+        "peso": 3,
+        "essencial": true
+      },
+      {
+        "sintoma": "dor_evacuar",
+        "peso": 3,
+        "essencial": true
+      },
+      {
+        "sintoma": "dor_urinar",
+        "peso": 2
+      },
+      {
+        "sintoma": "dor_pelvica",
+        "peso": 2,
+        "essencial": true
+      },
+      {
+        "sintoma": "dificuldade_engravidar",
+        "peso": 2
+      },
+      {
+        "sintoma": "cansaco",
+        "peso": 1
+      },
+      {
+        "sintoma": "inchaco",
+        "peso": 1
+      }
     ],
-    "faixa_etaria": {"min": 12, "max": 55},
+    "faixa_etaria": {
+      "min": 12,
+      "max": 55
+    },
     "modificadores": [],
-    "instrumentos": ["Diário de dor por ciclo", "Questionário WERF EPHect (versão brasileira, 2025)"],
+    "instrumentos": [
+      "Diário de dor por ciclo",
+      "Questionário WERF EPHect (versão brasileira, 2025)"
+    ],
     "proximos_passos": [
       "Leve o relatório ao ginecologista e diga que a dor atrapalha a rotina.",
       "Pergunte sobre ultrassom transvaginal com preparo intestinal ou ressonância, feitos por quem tem experiência em endometriose.",
       "A diretriz europeia permite começar o tratamento da dor antes da confirmação por cirurgia."
     ],
     "onde": "Ginecologia (encaminhamento pela UBS)",
-    "prevalencia": {"texto": "cerca de 10% das mulheres em idade reprodutiva", "fonte": "OMS"},
+    "prevalencia": {
+      "texto": "cerca de 10% das mulheres em idade reprodutiva",
+      "fonte": "OMS"
+    },
     "fontes": [
-      {"titulo": "ESHRE Guideline: Endometriosis (2022)", "url": "https://www.eshre.eu/Guideline/Endometriosis"},
-      {"titulo": "OMS: Endometriose (nota descritiva)", "url": "https://www.who.int/news-room/fact-sheets/detail/endometriosis"},
-      {"titulo": "Questionário WERF EPHect em português. RBGO 2025", "url": "https://www.scielo.br/j/rbgo/a/JhQR9yLYyP9vQXYsDxsxc7g/?lang=en"}
+      {
+        "titulo": "ESHRE Guideline: Endometriosis (2022)",
+        "url": "https://www.eshre.eu/Guideline/Endometriosis"
+      },
+      {
+        "titulo": "OMS: Endometriose (nota descritiva)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/endometriosis"
+      },
+      {
+        "titulo": "Questionário WERF EPHect em português. RBGO 2025",
+        "url": "https://www.scielo.br/j/rbgo/a/JhQR9yLYyP9vQXYsDxsxc7g/?lang=en"
+      }
     ]
   },
   {
     "id": "adenomiose_mioma",
     "nome": "Adenomiose ou mioma",
     "nome_simples": "Útero que sangra e dói demais",
-    "cid11": null,
+    "cid11": {
+      "codigo": "GA11",
+      "conferido": true
+    },
     "ciap": "X78",
     "resumo": "Alterações benignas do útero que causam menstruação muito forte e cólica, mais comuns depois dos 35 anos.",
     "por_que_confunde": "Menstruação forte vira 'o meu normal'. Muitas mulheres passam anos assim, com anemia.",
     "padrao": "qualquer",
     "sinais": [
-      {"sintoma": "fluxo_intenso", "peso": 3, "essencial": true},
-      {"sintoma": "colica", "peso": 2},
-      {"sintoma": "dor_pelvica", "peso": 1},
-      {"sintoma": "dor_relacao", "peso": 1},
-      {"sintoma": "inchaco", "peso": 1}
+      {
+        "sintoma": "fluxo_intenso",
+        "peso": 3,
+        "essencial": true
+      },
+      {
+        "sintoma": "colica",
+        "peso": 2
+      },
+      {
+        "sintoma": "dor_pelvica",
+        "peso": 1
+      },
+      {
+        "sintoma": "dor_relacao",
+        "peso": 1
+      },
+      {
+        "sintoma": "inchaco",
+        "peso": 1
+      }
     ],
-    "faixa_etaria": {"min": 18, "max": 60},
-    "modificadores": [{"se": "idade_min_35", "fator": 1.4}],
-    "instrumentos": ["Pictograma de sangramento (PBAC)"],
+    "faixa_etaria": {
+      "min": 18,
+      "max": 60
+    },
+    "modificadores": [
+      {
+        "se": "idade_min_35",
+        "fator": 1.4
+      }
+    ],
+    "instrumentos": [
+      "Pictograma de sangramento (PBAC)"
+    ],
     "proximos_passos": [
       "Leve o relatório à UBS e peça hemograma.",
       "Pergunte sobre ultrassom transvaginal.",
@@ -131,121 +300,285 @@
     "onde": "UBS e ginecologia",
     "prevalencia": null,
     "fontes": [
-      {"titulo": "NICE NG88: Heavy menstrual bleeding: assessment and management", "url": "https://www.nice.org.uk/guidance/ng88"}
+      {
+        "titulo": "NICE NG88: Heavy menstrual bleeding: assessment and management",
+        "url": "https://www.nice.org.uk/guidance/ng88"
+      }
     ]
   },
   {
     "id": "sop",
     "nome": "Síndrome dos ovários policísticos (SOP)",
     "nome_simples": "Ciclo bagunçado com espinhas e pelos",
-    "cid11": {"codigo": "5A80.1", "conferido": false},
+    "cid11": {
+      "codigo": "5A80.1",
+      "conferido": true
+    },
     "ciap": null,
     "resumo": "Alteração hormonal com ciclos irregulares e sinais de excesso de hormônio masculino (acne, pelos, queda de cabelo). Aumenta o risco de diabetes e afeta a fertilidade e o humor.",
     "por_que_confunde": "Ciclo irregular e acne são vistos como 'coisa da idade'. A ansiedade e a depressão, mais comuns na SOP, são tratadas separadas.",
     "padrao": "qualquer",
     "sinais": [
-      {"sintoma": "ciclo_irregular", "peso": 3, "essencial": true},
-      {"sintoma": "ciclos_longos", "peso": 3, "essencial": true},
-      {"sintoma": "sem_menstruacao", "peso": 2, "essencial": true},
-      {"sintoma": "pelos", "peso": 3, "essencial": true},
-      {"sintoma": "acne", "peso": 2},
-      {"sintoma": "queda_cabelo", "peso": 1},
-      {"sintoma": "ganho_peso", "peso": 1},
-      {"sintoma": "dificuldade_engravidar", "peso": 1}
+      {
+        "sintoma": "ciclo_irregular",
+        "peso": 3,
+        "essencial": true
+      },
+      {
+        "sintoma": "ciclos_longos",
+        "peso": 3,
+        "essencial": true
+      },
+      {
+        "sintoma": "sem_menstruacao",
+        "peso": 2,
+        "essencial": true
+      },
+      {
+        "sintoma": "pelos",
+        "peso": 3,
+        "essencial": true
+      },
+      {
+        "sintoma": "acne",
+        "peso": 2
+      },
+      {
+        "sintoma": "queda_cabelo",
+        "peso": 1
+      },
+      {
+        "sintoma": "ganho_peso",
+        "peso": 1
+      },
+      {
+        "sintoma": "dificuldade_engravidar",
+        "peso": 1
+      }
     ],
-    "faixa_etaria": {"min": 12, "max": 50},
-    "exige_grupos_adolescente": [["ciclo_irregular", "ciclos_longos", "sem_menstruacao"], ["pelos", "acne"]],
+    "faixa_etaria": {
+      "min": 12,
+      "max": 50
+    },
+    "exige_grupos_adolescente": [
+      [
+        "ciclo_irregular",
+        "ciclos_longos",
+        "sem_menstruacao"
+      ],
+      [
+        "pelos",
+        "acne"
+      ]
+    ],
     "modificadores": [],
-    "instrumentos": ["Registro da duração dos ciclos", "Escala de pelos (Ferriman-Gallwey modificada), feita na consulta"],
+    "instrumentos": [
+      "Registro da duração dos ciclos",
+      "Escala de pelos (Ferriman-Gallwey modificada), feita na consulta"
+    ],
     "proximos_passos": [
       "Leve as datas das menstruações à consulta.",
       "Pergunte sobre dosagem de testosterona e exames de glicose e colesterol.",
       "Em adolescentes (menos de 8 anos desde a primeira menstruação), a diretriz não usa ultrassom para o diagnóstico."
     ],
     "onde": "UBS, ginecologia ou endocrinologia",
-    "prevalencia": {"texto": "10% a 13% das mulheres em idade reprodutiva", "fonte": "Diretriz internacional de SOP 2023"},
+    "prevalencia": {
+      "texto": "10% a 13% das mulheres em idade reprodutiva",
+      "fonte": "Diretriz internacional de SOP 2023"
+    },
     "fontes": [
-      {"titulo": "International Evidence-based Guideline for PCOS (2023)", "url": "https://www.monash.edu/medicine/mchri/pcos/guideline"}
+      {
+        "titulo": "International Evidence-based Guideline for PCOS (2023)",
+        "url": "https://www.monash.edu/medicine/mchri/pcos/guideline"
+      }
     ]
   },
   {
     "id": "hipotireoidismo",
     "nome": "Hipotireoidismo",
     "nome_simples": "Tireoide lenta",
-    "cid11": null,
+    "cid11": {
+      "codigo": "5A00",
+      "conferido": true
+    },
     "ciap": "T86",
     "resumo": "A tireoide produz menos hormônio: cansaço, frio, ganho de peso, pele seca, queda de cabelo, desânimo e menstruação alterada.",
     "por_que_confunde": "O desânimo e o cansaço são lidos como depressão ou estresse, e o exame (TSH) é simples e barato.",
     "padrao": "qualquer",
     "sinais": [
-      {"sintoma": "cansaco", "peso": 2, "essencial": true},
-      {"sintoma": "frio", "peso": 3, "essencial": true},
-      {"sintoma": "ganho_peso", "peso": 2},
-      {"sintoma": "pele_seca", "peso": 2},
-      {"sintoma": "queda_cabelo", "peso": 1},
-      {"sintoma": "tristeza", "peso": 1},
-      {"sintoma": "concentracao", "peso": 1},
-      {"sintoma": "fluxo_intenso", "peso": 1},
-      {"sintoma": "sono_demais", "peso": 1}
+      {
+        "sintoma": "cansaco",
+        "peso": 2,
+        "essencial": true
+      },
+      {
+        "sintoma": "frio",
+        "peso": 3,
+        "essencial": true
+      },
+      {
+        "sintoma": "ganho_peso",
+        "peso": 2
+      },
+      {
+        "sintoma": "pele_seca",
+        "peso": 2
+      },
+      {
+        "sintoma": "queda_cabelo",
+        "peso": 1
+      },
+      {
+        "sintoma": "tristeza",
+        "peso": 1
+      },
+      {
+        "sintoma": "concentracao",
+        "peso": 1
+      },
+      {
+        "sintoma": "fluxo_intenso",
+        "peso": 1
+      },
+      {
+        "sintoma": "sono_demais",
+        "peso": 1
+      }
     ],
-    "faixa_etaria": {"min": 12, "max": 120},
-    "modificadores": [{"se": "idade_min_40", "fator": 1.2}],
+    "faixa_etaria": {
+      "min": 12,
+      "max": 120
+    },
+    "modificadores": [
+      {
+        "se": "idade_min_40",
+        "fator": 1.2
+      }
+    ],
     "instrumentos": [],
-    "proximos_passos": ["Peça na UBS o exame de TSH (e T4 livre, se o médico achar necessário)."],
+    "proximos_passos": [
+      "Peça na UBS o exame de TSH (e T4 livre, se o médico achar necessário)."
+    ],
     "onde": "UBS",
     "prevalencia": null,
     "fontes": [
-      {"titulo": "NICE NG145: Thyroid disease: assessment and management", "url": "https://www.nice.org.uk/guidance/ng145"}
+      {
+        "titulo": "NICE NG145: Thyroid disease: assessment and management",
+        "url": "https://www.nice.org.uk/guidance/ng145"
+      }
     ]
   },
   {
     "id": "hipertireoidismo",
     "nome": "Hipertireoidismo",
     "nome_simples": "Tireoide acelerada",
-    "cid11": null,
+    "cid11": {
+      "codigo": "5A02",
+      "conferido": true
+    },
     "ciap": null,
     "resumo": "A tireoide produz hormônio demais: ansiedade, coração disparado, calor, perda de peso, insônia e menstruação mais fraca ou irregular.",
     "por_que_confunde": "Parece crise de ansiedade. O exame de TSH ajuda a separar.",
     "padrao": "qualquer",
     "sinais": [
-      {"sintoma": "palpitacoes", "peso": 3, "essencial": true},
-      {"sintoma": "calor", "peso": 3, "essencial": true},
-      {"sintoma": "perda_peso", "peso": 3, "essencial": true},
-      {"sintoma": "ansiedade", "peso": 1},
-      {"sintoma": "insonia", "peso": 1},
-      {"sintoma": "irritabilidade", "peso": 1}
+      {
+        "sintoma": "palpitacoes",
+        "peso": 3,
+        "essencial": true
+      },
+      {
+        "sintoma": "calor",
+        "peso": 3,
+        "essencial": true
+      },
+      {
+        "sintoma": "perda_peso",
+        "peso": 3,
+        "essencial": true
+      },
+      {
+        "sintoma": "ansiedade",
+        "peso": 1
+      },
+      {
+        "sintoma": "insonia",
+        "peso": 1
+      },
+      {
+        "sintoma": "irritabilidade",
+        "peso": 1
+      }
     ],
-    "faixa_etaria": {"min": 12, "max": 120},
+    "faixa_etaria": {
+      "min": 12,
+      "max": 120
+    },
     "modificadores": [],
     "instrumentos": [],
-    "proximos_passos": ["Peça na UBS o exame de TSH e conte sobre o coração disparado e a perda de peso."],
+    "proximos_passos": [
+      "Peça na UBS o exame de TSH e conte sobre o coração disparado e a perda de peso."
+    ],
     "onde": "UBS",
     "prevalencia": null,
     "fontes": [
-      {"titulo": "NICE NG145: Thyroid disease: assessment and management", "url": "https://www.nice.org.uk/guidance/ng145"}
+      {
+        "titulo": "NICE NG145: Thyroid disease: assessment and management",
+        "url": "https://www.nice.org.uk/guidance/ng145"
+      }
     ]
   },
   {
     "id": "deficiencia_ferro",
     "nome": "Falta de ferro ou anemia por menstruação forte",
     "nome_simples": "Cansaço que vem do sangramento",
-    "cid11": null,
+    "cid11": {
+      "codigo": "3A00.0",
+      "conferido": true
+    },
     "ciap": null,
     "resumo": "Menstruação forte todo mês esvazia o estoque de ferro. Dá cansaço, falta de ar, palidez, queda de cabelo e dificuldade de concentração.",
     "por_que_confunde": "O cansaço é atribuído à rotina ou ao humor, e o sangramento forte é visto como normal.",
     "padrao": "qualquer",
     "sinais": [
-      {"sintoma": "fluxo_intenso", "peso": 3, "essencial": true},
-      {"sintoma": "cansaco", "peso": 2, "essencial": true},
-      {"sintoma": "falta_ar", "peso": 2},
-      {"sintoma": "palidez", "peso": 2},
-      {"sintoma": "queda_cabelo", "peso": 1},
-      {"sintoma": "concentracao", "peso": 1},
-      {"sintoma": "palpitacoes", "peso": 1}
+      {
+        "sintoma": "fluxo_intenso",
+        "peso": 3,
+        "essencial": true
+      },
+      {
+        "sintoma": "cansaco",
+        "peso": 2,
+        "essencial": true
+      },
+      {
+        "sintoma": "falta_ar",
+        "peso": 2
+      },
+      {
+        "sintoma": "palidez",
+        "peso": 2
+      },
+      {
+        "sintoma": "queda_cabelo",
+        "peso": 1
+      },
+      {
+        "sintoma": "concentracao",
+        "peso": 1
+      },
+      {
+        "sintoma": "palpitacoes",
+        "peso": 1
+      }
     ],
-    "faixa_etaria": {"min": 10, "max": 60},
+    "faixa_etaria": {
+      "min": 10,
+      "max": 60
+    },
     "modificadores": [],
-    "instrumentos": ["Pictograma de sangramento (PBAC)"],
+    "instrumentos": [
+      "Pictograma de sangramento (PBAC)"
+    ],
     "proximos_passos": [
       "Peça na UBS um hemograma.",
       "Pergunte também sobre a ferritina: o ferro pode estar baixo antes de a anemia aparecer.",
@@ -254,33 +587,82 @@
     "onde": "UBS",
     "prevalencia": null,
     "fontes": [
-      {"titulo": "NICE NG88: Heavy menstrual bleeding (hemograma para todas com sangramento intenso)", "url": "https://www.nice.org.uk/guidance/ng88"}
+      {
+        "titulo": "NICE NG88: Heavy menstrual bleeding (hemograma para todas com sangramento intenso)",
+        "url": "https://www.nice.org.uk/guidance/ng88"
+      }
     ]
   },
   {
     "id": "perimenopausa",
     "nome": "Perimenopausa (transição para a menopausa)",
     "nome_simples": "O começo da menopausa",
-    "cid11": null,
+    "cid11": {
+      "codigo": "GA30",
+      "conferido": true
+    },
     "ciap": "X11",
     "resumo": "Anos antes da última menstruação, os hormônios oscilam: ciclos mudam, vêm ondas de calor, suor à noite, sono ruim, irritação, tristeza e secura vaginal.",
     "por_que_confunde": "Começa nos 40 anos, quando ninguém espera. Os sintomas de humor e sono costumam ser tratados como estresse ou depressão.",
     "padrao": "qualquer",
     "sinais": [
-      {"sintoma": "fogachos", "peso": 3, "essencial": true},
-      {"sintoma": "suor_noturno", "peso": 3, "essencial": true},
-      {"sintoma": "ciclo_irregular", "peso": 3, "essencial": true},
-      {"sintoma": "insonia", "peso": 2},
-      {"sintoma": "irritabilidade", "peso": 1},
-      {"sintoma": "tristeza", "peso": 1},
-      {"sintoma": "ansiedade", "peso": 1},
-      {"sintoma": "secura_vaginal", "peso": 2},
-      {"sintoma": "libido_baixa", "peso": 1},
-      {"sintoma": "concentracao", "peso": 1}
+      {
+        "sintoma": "fogachos",
+        "peso": 3,
+        "essencial": true
+      },
+      {
+        "sintoma": "suor_noturno",
+        "peso": 3,
+        "essencial": true
+      },
+      {
+        "sintoma": "ciclo_irregular",
+        "peso": 3,
+        "essencial": true
+      },
+      {
+        "sintoma": "insonia",
+        "peso": 2
+      },
+      {
+        "sintoma": "irritabilidade",
+        "peso": 1
+      },
+      {
+        "sintoma": "tristeza",
+        "peso": 1
+      },
+      {
+        "sintoma": "ansiedade",
+        "peso": 1
+      },
+      {
+        "sintoma": "secura_vaginal",
+        "peso": 2
+      },
+      {
+        "sintoma": "libido_baixa",
+        "peso": 1
+      },
+      {
+        "sintoma": "concentracao",
+        "peso": 1
+      }
     ],
-    "faixa_etaria": {"min": 40, "max": 60},
-    "modificadores": [{"se": "idade_min_45", "fator": 1.3}],
-    "instrumentos": ["Menopause Rating Scale (MRS)"],
+    "faixa_etaria": {
+      "min": 40,
+      "max": 60
+    },
+    "modificadores": [
+      {
+        "se": "idade_min_45",
+        "fator": 1.3
+      }
+    ],
+    "instrumentos": [
+      "Menopause Rating Scale (MRS)"
+    ],
     "proximos_passos": [
       "Depois dos 45 anos, o diagnóstico pode ser feito pelos sintomas, sem exame de sangue.",
       "Converse sobre as opções de tratamento, com e sem hormônio.",
@@ -289,29 +671,66 @@
     "onde": "UBS ou ginecologia",
     "prevalencia": null,
     "fontes": [
-      {"titulo": "NICE NG23: Menopause: identification and management", "url": "https://www.nice.org.uk/guidance/ng23"},
-      {"titulo": "Harlow et al. 2012. STRAW+10. J Clin Endocrinol Metab. doi:10.1210/jc.2011-3362", "url": "https://doi.org/10.1210/jc.2011-3362"}
+      {
+        "titulo": "NICE NG23: Menopause: identification and management",
+        "url": "https://www.nice.org.uk/guidance/ng23"
+      },
+      {
+        "titulo": "Harlow et al. 2012. STRAW+10. J Clin Endocrinol Metab. doi:10.1210/jc.2011-3362",
+        "url": "https://doi.org/10.1210/jc.2011-3362"
+      }
     ]
   },
   {
     "id": "insuficiencia_ovariana",
     "nome": "Insuficiência ovariana prematura",
     "nome_simples": "Sinais de menopausa antes dos 40",
-    "cid11": null,
+    "cid11": {
+      "codigo": "GA30.6",
+      "conferido": true
+    },
     "ciap": null,
     "resumo": "Os ovários param de funcionar normalmente antes dos 40 anos. Os sinais são os da menopausa: ciclos falhando, ondas de calor, suor à noite.",
     "por_que_confunde": "Ninguém pensa em menopausa aos 30. Mas o diagnóstico importa para proteger ossos e coração e para planejar gravidez.",
     "padrao": "qualquer",
     "sinais": [
-      {"sintoma": "fogachos", "peso": 3, "essencial": true},
-      {"sintoma": "suor_noturno", "peso": 3, "essencial": true},
-      {"sintoma": "sem_menstruacao", "peso": 3, "essencial": true},
-      {"sintoma": "ciclos_longos", "peso": 2, "essencial": true},
-      {"sintoma": "secura_vaginal", "peso": 2},
-      {"sintoma": "insonia", "peso": 1},
-      {"sintoma": "dificuldade_engravidar", "peso": 1}
+      {
+        "sintoma": "fogachos",
+        "peso": 3,
+        "essencial": true
+      },
+      {
+        "sintoma": "suor_noturno",
+        "peso": 3,
+        "essencial": true
+      },
+      {
+        "sintoma": "sem_menstruacao",
+        "peso": 3,
+        "essencial": true
+      },
+      {
+        "sintoma": "ciclos_longos",
+        "peso": 2,
+        "essencial": true
+      },
+      {
+        "sintoma": "secura_vaginal",
+        "peso": 2
+      },
+      {
+        "sintoma": "insonia",
+        "peso": 1
+      },
+      {
+        "sintoma": "dificuldade_engravidar",
+        "peso": 1
+      }
     ],
-    "faixa_etaria": {"min": 12, "max": 39},
+    "faixa_etaria": {
+      "min": 12,
+      "max": 39
+    },
     "modificadores": [],
     "instrumentos": [],
     "proximos_passos": [
@@ -321,7 +740,10 @@
     "onde": "UBS e ginecologia",
     "prevalencia": null,
     "fontes": [
-      {"titulo": "NICE NG23: Menopause (seção sobre insuficiência ovariana prematura)", "url": "https://www.nice.org.uk/guidance/ng23"}
+      {
+        "titulo": "NICE NG23: Menopause (seção sobre insuficiência ovariana prematura)",
+        "url": "https://www.nice.org.uk/guidance/ng23"
+      }
     ]
   }
 ]

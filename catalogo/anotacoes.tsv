@@ -27,11 +27,11 @@ endometriose	Endometriose	GA10	X99	HP:0034267	Dor pélvica	X03	2	sim	qualquer	12
 endometriose	Endometriose	GA10	X99	HP:0008222	Infertilidade feminina		2	nao	qualquer	12	55	ESHRE Guideline: Endometriosis (2022)
 endometriose	Endometriose	GA10	X99	HP:0012378	Fadiga	A04	1	nao	qualquer	12	55	ESHRE Guideline: Endometriosis (2022)
 endometriose	Endometriose	GA10	X99	HP:0003270	Distensão abdominal		1	nao	qualquer	12	55	ESHRE Guideline: Endometriosis (2022)
-adenomiose_mioma	Adenomiose ou mioma		X78	HP:0000132	Sangramento menstrual intenso	X06	3	sim	qualquer	18	60	NICE NG88: Heavy menstrual bleeding: assessment and management
-adenomiose_mioma	Adenomiose ou mioma		X78	HP:0100607	Dismenorreia	X02	2	nao	qualquer	18	60	NICE NG88: Heavy menstrual bleeding: assessment and management
-adenomiose_mioma	Adenomiose ou mioma		X78	HP:0034267	Dor pélvica	X03	1	nao	qualquer	18	60	NICE NG88: Heavy menstrual bleeding: assessment and management
-adenomiose_mioma	Adenomiose ou mioma		X78	HP:0030016	Dispareunia	X04	1	nao	qualquer	18	60	NICE NG88: Heavy menstrual bleeding: assessment and management
-adenomiose_mioma	Adenomiose ou mioma		X78	HP:0003270	Distensão abdominal		1	nao	qualquer	18	60	NICE NG88: Heavy menstrual bleeding: assessment and management
+adenomiose_mioma	Adenomiose ou mioma	GA11	X78	HP:0000132	Sangramento menstrual intenso	X06	3	sim	qualquer	18	60	NICE NG88: Heavy menstrual bleeding: assessment and management
+adenomiose_mioma	Adenomiose ou mioma	GA11	X78	HP:0100607	Dismenorreia	X02	2	nao	qualquer	18	60	NICE NG88: Heavy menstrual bleeding: assessment and management
+adenomiose_mioma	Adenomiose ou mioma	GA11	X78	HP:0034267	Dor pélvica	X03	1	nao	qualquer	18	60	NICE NG88: Heavy menstrual bleeding: assessment and management
+adenomiose_mioma	Adenomiose ou mioma	GA11	X78	HP:0030016	Dispareunia	X04	1	nao	qualquer	18	60	NICE NG88: Heavy menstrual bleeding: assessment and management
+adenomiose_mioma	Adenomiose ou mioma	GA11	X78	HP:0003270	Distensão abdominal		1	nao	qualquer	18	60	NICE NG88: Heavy menstrual bleeding: assessment and management
 sop	Síndrome dos ovários policísticos (SOP)	5A80.1		HP:0000858	Menstruação irregular	X07	3	sim	qualquer	12	50	International Evidence-based Guideline for PCOS (2023)
 sop	Síndrome dos ovários policísticos (SOP)	5A80.1		HP:0000876	Oligomenorreia	X05	3	sim	qualquer	12	50	International Evidence-based Guideline for PCOS (2023)
 sop	Síndrome dos ovários policísticos (SOP)	5A80.1		HP:0000141	Amenorreia	X05	2	sim	qualquer	12	50	International Evidence-based Guideline for PCOS (2023)
@@ -40,42 +40,42 @@ sop	Síndrome dos ovários policísticos (SOP)	5A80.1		HP:0001061	Acne		2	nao	qu
 sop	Síndrome dos ovários policísticos (SOP)	5A80.1		HP:0001596	Alopecia		1	nao	qualquer	12	50	International Evidence-based Guideline for PCOS (2023)
 sop	Síndrome dos ovários policísticos (SOP)	5A80.1		HP:0004324	Aumento de peso		1	nao	qualquer	12	50	International Evidence-based Guideline for PCOS (2023)
 sop	Síndrome dos ovários policísticos (SOP)	5A80.1		HP:0008222	Infertilidade feminina		1	nao	qualquer	12	50	International Evidence-based Guideline for PCOS (2023)
-hipotireoidismo	Hipotireoidismo		T86	HP:0012378	Fadiga	A04	2	sim	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
-hipotireoidismo	Hipotireoidismo		T86	HP:6000855	Intolerância ao frio		3	sim	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
-hipotireoidismo	Hipotireoidismo		T86	HP:0004324	Aumento de peso		2	nao	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
-hipotireoidismo	Hipotireoidismo		T86	HP:0000958	Pele seca		2	nao	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
-hipotireoidismo	Hipotireoidismo		T86	HP:0001596	Alopecia		1	nao	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
-hipotireoidismo	Hipotireoidismo		T86	HP:5200273	Tristeza patológica	P03	1	nao	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
-hipotireoidismo	Hipotireoidismo		T86	HP:0031987	Dificuldade de concentração		1	nao	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
-hipotireoidismo	Hipotireoidismo		T86	HP:0000132	Sangramento menstrual intenso	X06	1	nao	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
-hipotireoidismo	Hipotireoidismo		T86	HP:0007200	Hipersonia episódica		1	nao	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
-hipertireoidismo	Hipertireoidismo			HP:0001962	Palpitações		3	sim	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
-hipertireoidismo	Hipertireoidismo			HP:0002046	Intolerância ao calor		3	sim	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
-hipertireoidismo	Hipertireoidismo			HP:0001824	Perda de peso		3	sim	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
-hipertireoidismo	Hipertireoidismo			HP:0000739	Ansiedade	P01	1	nao	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
-hipertireoidismo	Hipertireoidismo			HP:0100785	Insônia		1	nao	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
-hipertireoidismo	Hipertireoidismo			HP:0000737	Irritabilidade		1	nao	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
-deficiencia_ferro	Falta de ferro ou anemia por menstruação forte			HP:0000132	Sangramento menstrual intenso	X06	3	sim	qualquer	10	60	NICE NG88: Heavy menstrual bleeding (hemograma para todas com sangramento intenso)
-deficiencia_ferro	Falta de ferro ou anemia por menstruação forte			HP:0012378	Fadiga	A04	2	sim	qualquer	10	60	NICE NG88: Heavy menstrual bleeding (hemograma para todas com sangramento intenso)
-deficiencia_ferro	Falta de ferro ou anemia por menstruação forte			HP:0002094	Dispneia		2	nao	qualquer	10	60	NICE NG88: Heavy menstrual bleeding (hemograma para todas com sangramento intenso)
-deficiencia_ferro	Falta de ferro ou anemia por menstruação forte			HP:0000980	Palidez		2	nao	qualquer	10	60	NICE NG88: Heavy menstrual bleeding (hemograma para todas com sangramento intenso)
-deficiencia_ferro	Falta de ferro ou anemia por menstruação forte			HP:0001596	Alopecia		1	nao	qualquer	10	60	NICE NG88: Heavy menstrual bleeding (hemograma para todas com sangramento intenso)
-deficiencia_ferro	Falta de ferro ou anemia por menstruação forte			HP:0031987	Dificuldade de concentração		1	nao	qualquer	10	60	NICE NG88: Heavy menstrual bleeding (hemograma para todas com sangramento intenso)
-deficiencia_ferro	Falta de ferro ou anemia por menstruação forte			HP:0001962	Palpitações		1	nao	qualquer	10	60	NICE NG88: Heavy menstrual bleeding (hemograma para todas com sangramento intenso)
-perimenopausa	Perimenopausa (transição para a menopausa)		X11	HP:0031217	Fogachos	X11	3	sim	qualquer	40	60	NICE NG23: Menopause: identification and management
-perimenopausa	Perimenopausa (transição para a menopausa)		X11	HP:0030166	Sudorese noturna		3	sim	qualquer	40	60	NICE NG23: Menopause: identification and management
-perimenopausa	Perimenopausa (transição para a menopausa)		X11	HP:0000858	Menstruação irregular	X07	3	sim	qualquer	40	60	NICE NG23: Menopause: identification and management
-perimenopausa	Perimenopausa (transição para a menopausa)		X11	HP:0100785	Insônia		2	nao	qualquer	40	60	NICE NG23: Menopause: identification and management
-perimenopausa	Perimenopausa (transição para a menopausa)		X11	HP:0000737	Irritabilidade		1	nao	qualquer	40	60	NICE NG23: Menopause: identification and management
-perimenopausa	Perimenopausa (transição para a menopausa)		X11	HP:5200273	Tristeza patológica	P03	1	nao	qualquer	40	60	NICE NG23: Menopause: identification and management
-perimenopausa	Perimenopausa (transição para a menopausa)		X11	HP:0000739	Ansiedade	P01	1	nao	qualquer	40	60	NICE NG23: Menopause: identification and management
-perimenopausa	Perimenopausa (transição para a menopausa)		X11	HP:0031088	Secura vaginal		2	nao	qualquer	40	60	NICE NG23: Menopause: identification and management
-perimenopausa	Perimenopausa (transição para a menopausa)		X11	HP:0046504	Libido diminuída		1	nao	qualquer	40	60	NICE NG23: Menopause: identification and management
-perimenopausa	Perimenopausa (transição para a menopausa)		X11	HP:0031987	Dificuldade de concentração		1	nao	qualquer	40	60	NICE NG23: Menopause: identification and management
-insuficiencia_ovariana	Insuficiência ovariana prematura			HP:0031217	Fogachos	X11	3	sim	qualquer	12	39	NICE NG23: Menopause (seção sobre insuficiência ovariana prematura)
-insuficiencia_ovariana	Insuficiência ovariana prematura			HP:0030166	Sudorese noturna		3	sim	qualquer	12	39	NICE NG23: Menopause (seção sobre insuficiência ovariana prematura)
-insuficiencia_ovariana	Insuficiência ovariana prematura			HP:0000141	Amenorreia	X05	3	sim	qualquer	12	39	NICE NG23: Menopause (seção sobre insuficiência ovariana prematura)
-insuficiencia_ovariana	Insuficiência ovariana prematura			HP:0000876	Oligomenorreia	X05	2	sim	qualquer	12	39	NICE NG23: Menopause (seção sobre insuficiência ovariana prematura)
-insuficiencia_ovariana	Insuficiência ovariana prematura			HP:0031088	Secura vaginal		2	nao	qualquer	12	39	NICE NG23: Menopause (seção sobre insuficiência ovariana prematura)
-insuficiencia_ovariana	Insuficiência ovariana prematura			HP:0100785	Insônia		1	nao	qualquer	12	39	NICE NG23: Menopause (seção sobre insuficiência ovariana prematura)
-insuficiencia_ovariana	Insuficiência ovariana prematura			HP:0008222	Infertilidade feminina		1	nao	qualquer	12	39	NICE NG23: Menopause (seção sobre insuficiência ovariana prematura)
+hipotireoidismo	Hipotireoidismo	5A00	T86	HP:0012378	Fadiga	A04	2	sim	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
+hipotireoidismo	Hipotireoidismo	5A00	T86	HP:6000855	Intolerância ao frio		3	sim	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
+hipotireoidismo	Hipotireoidismo	5A00	T86	HP:0004324	Aumento de peso		2	nao	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
+hipotireoidismo	Hipotireoidismo	5A00	T86	HP:0000958	Pele seca		2	nao	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
+hipotireoidismo	Hipotireoidismo	5A00	T86	HP:0001596	Alopecia		1	nao	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
+hipotireoidismo	Hipotireoidismo	5A00	T86	HP:5200273	Tristeza patológica	P03	1	nao	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
+hipotireoidismo	Hipotireoidismo	5A00	T86	HP:0031987	Dificuldade de concentração		1	nao	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
+hipotireoidismo	Hipotireoidismo	5A00	T86	HP:0000132	Sangramento menstrual intenso	X06	1	nao	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
+hipotireoidismo	Hipotireoidismo	5A00	T86	HP:0007200	Hipersonia episódica		1	nao	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
+hipertireoidismo	Hipertireoidismo	5A02		HP:0001962	Palpitações		3	sim	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
+hipertireoidismo	Hipertireoidismo	5A02		HP:0002046	Intolerância ao calor		3	sim	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
+hipertireoidismo	Hipertireoidismo	5A02		HP:0001824	Perda de peso		3	sim	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
+hipertireoidismo	Hipertireoidismo	5A02		HP:0000739	Ansiedade	P01	1	nao	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
+hipertireoidismo	Hipertireoidismo	5A02		HP:0100785	Insônia		1	nao	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
+hipertireoidismo	Hipertireoidismo	5A02		HP:0000737	Irritabilidade		1	nao	qualquer	12	120	NICE NG145: Thyroid disease: assessment and management
+deficiencia_ferro	Falta de ferro ou anemia por menstruação forte	3A00.0		HP:0000132	Sangramento menstrual intenso	X06	3	sim	qualquer	10	60	NICE NG88: Heavy menstrual bleeding (hemograma para todas com sangramento intenso)
+deficiencia_ferro	Falta de ferro ou anemia por menstruação forte	3A00.0		HP:0012378	Fadiga	A04	2	sim	qualquer	10	60	NICE NG88: Heavy menstrual bleeding (hemograma para todas com sangramento intenso)
+deficiencia_ferro	Falta de ferro ou anemia por menstruação forte	3A00.0		HP:0002094	Dispneia		2	nao	qualquer	10	60	NICE NG88: Heavy menstrual bleeding (hemograma para todas com sangramento intenso)
+deficiencia_ferro	Falta de ferro ou anemia por menstruação forte	3A00.0		HP:0000980	Palidez		2	nao	qualquer	10	60	NICE NG88: Heavy menstrual bleeding (hemograma para todas com sangramento intenso)
+deficiencia_ferro	Falta de ferro ou anemia por menstruação forte	3A00.0		HP:0001596	Alopecia		1	nao	qualquer	10	60	NICE NG88: Heavy menstrual bleeding (hemograma para todas com sangramento intenso)
+deficiencia_ferro	Falta de ferro ou anemia por menstruação forte	3A00.0		HP:0031987	Dificuldade de concentração		1	nao	qualquer	10	60	NICE NG88: Heavy menstrual bleeding (hemograma para todas com sangramento intenso)
+deficiencia_ferro	Falta de ferro ou anemia por menstruação forte	3A00.0		HP:0001962	Palpitações		1	nao	qualquer	10	60	NICE NG88: Heavy menstrual bleeding (hemograma para todas com sangramento intenso)
+perimenopausa	Perimenopausa (transição para a menopausa)	GA30	X11	HP:0031217	Fogachos	X11	3	sim	qualquer	40	60	NICE NG23: Menopause: identification and management
+perimenopausa	Perimenopausa (transição para a menopausa)	GA30	X11	HP:0030166	Sudorese noturna		3	sim	qualquer	40	60	NICE NG23: Menopause: identification and management
+perimenopausa	Perimenopausa (transição para a menopausa)	GA30	X11	HP:0000858	Menstruação irregular	X07	3	sim	qualquer	40	60	NICE NG23: Menopause: identification and management
+perimenopausa	Perimenopausa (transição para a menopausa)	GA30	X11	HP:0100785	Insônia		2	nao	qualquer	40	60	NICE NG23: Menopause: identification and management
+perimenopausa	Perimenopausa (transição para a menopausa)	GA30	X11	HP:0000737	Irritabilidade		1	nao	qualquer	40	60	NICE NG23: Menopause: identification and management
+perimenopausa	Perimenopausa (transição para a menopausa)	GA30	X11	HP:5200273	Tristeza patológica	P03	1	nao	qualquer	40	60	NICE NG23: Menopause: identification and management
+perimenopausa	Perimenopausa (transição para a menopausa)	GA30	X11	HP:0000739	Ansiedade	P01	1	nao	qualquer	40	60	NICE NG23: Menopause: identification and management
+perimenopausa	Perimenopausa (transição para a menopausa)	GA30	X11	HP:0031088	Secura vaginal		2	nao	qualquer	40	60	NICE NG23: Menopause: identification and management
+perimenopausa	Perimenopausa (transição para a menopausa)	GA30	X11	HP:0046504	Libido diminuída		1	nao	qualquer	40	60	NICE NG23: Menopause: identification and management
+perimenopausa	Perimenopausa (transição para a menopausa)	GA30	X11	HP:0031987	Dificuldade de concentração		1	nao	qualquer	40	60	NICE NG23: Menopause: identification and management
+insuficiencia_ovariana	Insuficiência ovariana prematura	GA30.6		HP:0031217	Fogachos	X11	3	sim	qualquer	12	39	NICE NG23: Menopause (seção sobre insuficiência ovariana prematura)
+insuficiencia_ovariana	Insuficiência ovariana prematura	GA30.6		HP:0030166	Sudorese noturna		3	sim	qualquer	12	39	NICE NG23: Menopause (seção sobre insuficiência ovariana prematura)
+insuficiencia_ovariana	Insuficiência ovariana prematura	GA30.6		HP:0000141	Amenorreia	X05	3	sim	qualquer	12	39	NICE NG23: Menopause (seção sobre insuficiência ovariana prematura)
+insuficiencia_ovariana	Insuficiência ovariana prematura	GA30.6		HP:0000876	Oligomenorreia	X05	2	sim	qualquer	12	39	NICE NG23: Menopause (seção sobre insuficiência ovariana prematura)
+insuficiencia_ovariana	Insuficiência ovariana prematura	GA30.6		HP:0031088	Secura vaginal		2	nao	qualquer	12	39	NICE NG23: Menopause (seção sobre insuficiência ovariana prematura)
+insuficiencia_ovariana	Insuficiência ovariana prematura	GA30.6		HP:0100785	Insônia		1	nao	qualquer	12	39	NICE NG23: Menopause (seção sobre insuficiência ovariana prematura)
+insuficiencia_ovariana	Insuficiência ovariana prematura	GA30.6		HP:0008222	Infertilidade feminina		1	nao	qualquer	12	39	NICE NG23: Menopause (seção sobre insuficiência ovariana prematura)
