@@ -1,5 +1,7 @@
 # Não é só TPM
 
+[![CI](https://github.com/xdayne/nao-e-so-tpm/actions/workflows/ci.yml/badge.svg)](https://github.com/xdayne/nao-e-so-tpm/actions/workflows/ci.yml)
+
 > Cólica que não passa, humor que vira do avesso, cansaço que não melhora.
 > Muita coisa que chamam de "TPM" tem outro nome, e tem tratamento.
 
