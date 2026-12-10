@@ -3,6 +3,7 @@ import { ALARMES, NOMES_GRUPO, QUADROS, SINTOMAS, quadroPorId, sintomaPorId, typ
 import { avaliar, type Perfil, type RelatoCiclo } from "../motor/avaliar.ts";
 import { somarDias, type Registro } from "../motor/ciclos.ts";
 import { resumoTexto, sintomasRegistrados } from "../motor/relatorio.ts";
+import { LEGENDA_FLUXO, LEGENDA_SINTOMA, linhasFolha } from "../motor/folha.ts";
 import * as db from "./armazenamento.ts";
 
 const app = document.getElementById("app")!;
@@ -40,6 +41,7 @@ function inicio() {
     <a class="porta" href="#/relatorio"><strong>Levar à consulta</strong><span>Resumo dos seus ciclos com hipóteses para conversar e códigos que a UBS usa.</span></a>
     <a class="porta alerta" href="#/alarmes"><strong>Quando procurar ajuda já</strong><span>Sinais que não podem esperar.</span></a>
   </div>
+  <p class="nota">Sem celular? <a href="#/folha">Imprima o diário em papel</a>.</p>
   <p class="nota">Este app não dá diagnóstico. Ele organiza o que você sente para encurtar o caminho até o cuidado.</p>`;
 }
 
@@ -213,7 +215,7 @@ function diario() {
     <button type="submit">Salvar o dia</button>
     <p id="salvo" aria-live="polite"></p>
   </form>
-  <p>Dias registrados: ${db.lerDiario().length}. <a href="#/relatorio">Ver o resumo</a></p>
+  <p>Dias registrados: ${db.lerDiario().length}. <a href="#/relatorio">Ver o resumo</a> · <a href="#/folha">Imprimir diário em papel</a></p>
   <details><summary>Seus dados</summary>
     <p>Ficam só neste aparelho. Faça uma cópia para não perder.</p>
     <button type="button" class="secundario" data-acao="exportar">Baixar cópia</button>
@@ -284,6 +286,33 @@ function relatorio() {
   <button type="button" class="secundario" data-acao="copiar">Copiar texto</button>`;
 }
 
+/** Folha de papel para quem não tem celular, ou prefere anotar à mão. Um mês por folha. */
+function folha() {
+  const dias = Array.from({ length: 31 }, (_, i) => i + 1);
+  const cab = dias.map((d) => `<th scope="col">${d}</th>`).join("");
+  const vazias = dias.map(() => "<td></td>").join("");
+  const linhas = linhasFolha()
+    .map((l) => `<tr><th scope="row">${esc(l.nome)}</th>${vazias}</tr>`)
+    .join("");
+  return `
+  <div class="folha">
+  <h1>Diário em papel</h1>
+  <p class="nao-imprimir">Sem celular, ou prefere anotar à mão? Imprima uma folha por mês e preencha um número por dia.
+  Leve à consulta junto com o resumo, ou passe para o <a href="#/diario">diário do app</a> depois: as notas são as mesmas.</p>
+  <button type="button" data-acao="imprimir">Imprimir a folha</button>
+  <p class="cabecalho-folha">Nome: ______________________ &nbsp; Mês/ano: ________ &nbsp; Idade: ____ &nbsp; Usa anticoncepcional hormonal? ( ) sim ( ) não</p>
+  <p class="legenda">${esc(LEGENDA_FLUXO)}<br>${esc(LEGENDA_SINTOMA)}</p>
+  <div class="tabela-rolavel" tabindex="0" role="region" aria-label="Tabela do mês">
+  <table class="tabela-folha">
+    <caption>Um número por dia. Deixe em branco o dia que não anotar.</caption>
+    <thead><tr><th scope="col">Dia do mês</th>${cab}</tr></thead>
+    <tbody><tr class="linha-fluxo"><th scope="row">Menstruação (0 a 4)</th>${vazias}</tr>${linhas}</tbody>
+  </table>
+  </div>
+  <p class="legenda">Não é diagnóstico. Sinais de alarme (sangramento muito forte, desmaio, dor muito forte, pensamentos de se machucar): procure ajuda no mesmo dia.</p>
+  </div>`;
+}
+
 function naoAchou() {
   return `<h1>Página não encontrada</h1><p><a href="#/">Voltar ao início</a></p>`;
 }
@@ -301,6 +330,7 @@ function rota() {
   else if (partes[0] === "alarmes") html = alarmes();
   else if (partes[0] === "diario") html = diario();
   else if (partes[0] === "relatorio") html = relatorio();
+  else if (partes[0] === "folha") html = folha();
   else html = naoAchou();
   speechSynthesis?.cancel();
   app.innerHTML = html;

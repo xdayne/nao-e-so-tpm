@@ -30,7 +30,8 @@ regra aponta a diretriz de onde veio.
    o que fazer, onde procurar no SUS, fontes. Sem login. Serve para escola, agente comunitário,
    estudante e qualquer pessoa.
 2. **Diário (uso pessoal):** 1 minuto por dia. Fica **só no aparelho** (localStorage), com cópia de segurança
-   em arquivo.
+   em arquivo. Para quem não tem celular, há um **diário em papel** (uma folha A4 por mês, com os mesmos
+   sintomas e a mesma escala), pronto para imprimir na UBS ou na escola.
 3. **Resumo para a consulta:** mapa dos ciclos, hipóteses para conversar com o porquê e a fonte,
    e lista de sintomas com códigos HPO e CIAP-2. Imprime ou vira PDF.
 

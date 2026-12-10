@@ -60,7 +60,23 @@ button.ouvir { font-size:.9rem; padding:6px 12px; }
 pre { white-space:pre-wrap; background:#fff; border:1px solid var(--linha); padding:12px; border-radius:8px; font-size:.85rem; }
 details.perfil { background:#fff; border:1px solid var(--linha); border-radius:10px; padding:10px 14px; }
 details summary { cursor:pointer; font-weight:700; }
+.tabela-rolavel { overflow-x:auto; }
+.tabela-folha { border-collapse:collapse; background:#fff; font-size:.8rem; min-width:900px; }
+.tabela-folha caption { text-align:left; font-size:.85rem; color:#4d4552; margin-bottom:4px; }
+.tabela-folha th, .tabela-folha td { border:1px solid #6b6470; padding:2px 3px; }
+.tabela-folha td { width:1.7em; height:1.6em; }
+.tabela-folha tbody th { text-align:left; font-weight:400; white-space:nowrap; }
+.tabela-folha .linha-fluxo th { font-weight:700; }
+.legenda { font-size:.85rem; }
+.cabecalho-folha { display:none; }
+@page paisagem { size:A4 landscape; margin:8mm; }
 @media print {
-  header, footer, nav, button, .botao, .ouvir, details { display:none !important; }
+  header, footer, nav, button, .botao, .ouvir, details, .nao-imprimir { display:none !important; }
+  .folha { page:paisagem; }
+  .cabecalho-folha { display:block; font-size:10pt; }
+  .tabela-folha { font-size:8pt; min-width:0; width:100%; }
+  .tabela-folha td { height:1.25em; }
+  .folha h1 { font-size:15pt; margin:0 0 4pt; }
+  .folha p { margin:2pt 0; }
   body { background:#fff; font-size:12pt; } main { max-width:none; }
 }
