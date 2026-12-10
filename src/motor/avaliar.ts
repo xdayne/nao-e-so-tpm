@@ -6,6 +6,7 @@ import { ALARMES, QUADROS, sintomaPorId, type Alarme, type Quadro } from "./cata
 import {
   classificarPadrao,
   encontrarCiclos,
+  LIMITE_PBAC,
   padraoPorFase,
   type Ciclo,
   type ClassePadrao,
@@ -64,7 +65,9 @@ export function sinaisDerivados(ciclos: Ciclo[], p: Perfil): Set<string> {
   if (p.relatoCiclo === "sem_90_dias") s.add("sem_menstruacao");
   if (p.usaHormonio) return s; // ciclo com hormônio não reflete o ciclo natural
 
-  if (ciclos.some((c) => c.diasIntensos >= 2 || c.diasDeMenstruacao > 7)) s.add("fluxo_intenso");
+  if (ciclos.some((c) => c.diasIntensos >= 2 || c.diasDeMenstruacao > 7 || (c.pbac ?? 0) > LIMITE_PBAC)) {
+    s.add("fluxo_intenso");
+  }
 
   const anos = anosDesdeMenarca(p);
   if (anos !== null && anos < 1) return s; // no 1º ano, ciclo irregular é esperado

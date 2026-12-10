@@ -68,6 +68,9 @@ details summary { cursor:pointer; font-weight:700; }
 .tabela-folha tbody th { text-align:left; font-weight:400; white-space:nowrap; }
 .tabela-folha .linha-fluxo th { font-weight:700; }
 .legenda { font-size:.85rem; }
+details.pbac { background:#fff; border:1px solid var(--linha); border-radius:10px; padding:10px 14px; margin:12px 0; }
+.pbac-titulo { font-weight:700; margin:10px 0 0; }
+.pbac .linha { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:end; }
 .cabecalho-folha { display:none; }
 @page paisagem { size:A4 landscape; margin:8mm; }
 @media print {

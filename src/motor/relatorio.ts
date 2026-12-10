@@ -1,7 +1,7 @@
 // Resumo em texto para levar à consulta (também usado na versão impressa).
 import { sintomaPorId } from "./catalogo.ts";
 import type { Avaliacao, Perfil } from "./avaliar.ts";
-import type { Registro } from "./ciclos.ts";
+import { LIMITE_PBAC, type Registro } from "./ciclos.ts";
 
 export interface LinhaSintoma {
   id: string;
@@ -37,6 +37,14 @@ export function resumoTexto(av: Avaliacao, perfil: Perfil, registros: Registro[]
   const duracoes = av.ciclos.map((c) => c.duracao).filter((d) => d !== null);
   if (duracoes.length) l.push(`Duração dos ciclos (dias): ${duracoes.join(", ")}.`);
   if (perfil.usaHormonio) l.push("Usa método hormonal.");
+  const comPbac = av.ciclos.filter((c) => c.pbac !== null);
+  if (comPbac.length) {
+    const acima = comPbac.filter((c) => c.pbac! > LIMITE_PBAC).length;
+    l.push(
+      `Escala PBAC por ciclo (pontos): ${comPbac.map((c) => c.pbac).join(", ")}. ` +
+        `${acima} ciclo(s) acima de ${LIMITE_PBAC}, limite que sugere sangramento intenso (Higham et al., 1990).`,
+    );
+  }
 
   if (av.alarmes.length) {
     l.push("", "SINAIS DE ALARME");

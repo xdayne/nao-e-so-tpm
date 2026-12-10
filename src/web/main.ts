@@ -1,7 +1,7 @@
 import "./estilo.css";
 import { ALARMES, NOMES_GRUPO, QUADROS, SINTOMAS, quadroPorId, sintomaPorId, type Grupo } from "../motor/catalogo.ts";
 import { avaliar, type Perfil, type RelatoCiclo } from "../motor/avaliar.ts";
-import { somarDias, type Registro } from "../motor/ciclos.ts";
+import { LIMITE_PBAC, pontosPBAC, somarDias, type ContagemPBAC, type Registro } from "../motor/ciclos.ts";
 import { resumoTexto, sintomasRegistrados } from "../motor/relatorio.ts";
 import { LEGENDA_FLUXO, LEGENDA_SINTOMA, linhasFolha } from "../motor/folha.ts";
 import * as db from "./armazenamento.ts";
@@ -210,6 +210,7 @@ function diario() {
         ${ESCALA.map((t, i) => `<label><input type="radio" name="s-sangramento_entre" value="${i}" ${(reg?.sintomas.sangramento_entre ?? 0) === i ? "checked" : ""}><span>${t}</span></label>`).join("")}
         </div></div>
     </fieldset>
+    ${camposPBAC(reg?.pbac)}
     ${ia}
     ${campos}
     <button type="submit">Salvar o dia</button>
@@ -287,6 +288,44 @@ function relatorio() {
 }
 
 /** Folha de papel para quem não tem celular, ou prefere anotar à mão. Um mês por folha. */
+/** Contagem opcional pela escala PBAC: mede o sangramento em vez de só "achar" que foi forte. */
+function camposPBAC(c?: ContagemPBAC) {
+  const num = (nome: string, rotulo: string, valor = 0) =>
+    `<div><label for="${nome}">${rotulo}</label><input id="${nome}" name="${nome}" type="number" min="0" max="50" inputmode="numeric" value="${valor || ""}"></div>`;
+  const linha = (tipo: "externo" | "interno", titulo: string) => `
+      <p class="pbac-titulo">${titulo}</p>
+      <div class="linha">
+        ${num(`pbac-${tipo}-0`, "Pouco manchado", c?.[tipo][0])}
+        ${num(`pbac-${tipo}-1`, "Até a metade", c?.[tipo][1])}
+        ${num(`pbac-${tipo}-2`, "Encharcado", c?.[tipo][2])}
+      </div>`;
+  return `
+    <details class="pbac" ${c ? "open" : ""}><summary>Medir o sangramento (escala PBAC, opcional)</summary>
+      <p class="nota">Nos dias de menstruação, conte quantos absorventes usou e como estavam ao trocar.
+      Somando o ciclo, mais de ${LIMITE_PBAC} pontos indica sangramento intenso (Higham et al., 1990),
+      que pode causar anemia e merece conversa na UBS. Coletor menstrual não entra nesta escala.</p>
+      ${linha("externo", "Absorventes comuns")}
+      ${linha("interno", "Absorventes internos")}
+      <div class="linha">
+        ${num("pbac-coagulos-p", "Coágulos pequenos", c?.coagulosPequenos)}
+        ${num("pbac-coagulos-g", "Coágulos grandes (maiores que uma moeda)", c?.coagulosGrandes)}
+        ${num("pbac-vazamentos", "Vezes que vazou", c?.vazamentos)}
+      </div>
+    </details>`;
+}
+
+function lerPBAC(d: FormData): ContagemPBAC | undefined {
+  const n = (k: string) => Math.max(0, Math.floor(Number(d.get(k) || 0))) || 0;
+  const c: ContagemPBAC = {
+    externo: [n("pbac-externo-0"), n("pbac-externo-1"), n("pbac-externo-2")],
+    interno: [n("pbac-interno-0"), n("pbac-interno-1"), n("pbac-interno-2")],
+    coagulosPequenos: n("pbac-coagulos-p"),
+    coagulosGrandes: n("pbac-coagulos-g"),
+    vazamentos: n("pbac-vazamentos"),
+  };
+  return pontosPBAC(c) > 0 ? c : undefined;
+}
+
 function folha() {
   const dias = Array.from({ length: 31 }, (_, i) => i + 1);
   const cab = dias.map((d) => `<th scope="col">${d}</th>`).join("");
@@ -374,7 +413,8 @@ app.addEventListener("submit", (e) => {
   if (f.id === "form-dia") {
     const sintomas: Record<string, number> = {};
     for (const [k, v] of d.entries()) if (k.startsWith("s-") && Number(v) > 0) sintomas[k.slice(2)] = Number(v);
-    db.salvarRegistro({ data: String(d.get("data")), fluxo: Number(d.get("fluxo") ?? 0), sintomas });
+    const pbac = lerPBAC(d);
+    db.salvarRegistro({ data: String(d.get("data")), fluxo: Number(d.get("fluxo") ?? 0), sintomas, ...(pbac ? { pbac } : {}) });
     const salvo = app.querySelector("#salvo")!;
     salvo.textContent = "Dia salvo.";
     const ontem = somarDias(String(d.get("data")), -1);

@@ -10,6 +10,31 @@ export interface Registro {
   data: string; // AAAA-MM-DD
   fluxo: number; // 0 nada, 1 escape, 2 leve, 3 moderado, 4 intenso
   sintomas: Record<string, number>; // 0 a 3
+  pbac?: ContagemPBAC; // opcional: contagem de absorventes do dia
+}
+
+/**
+ * Escala PBAC (Pictorial Blood Loss Assessment Chart, Higham, O'Brien e Shaw, 1990).
+ * Cada lista é [pouco manchado, metade, encharcado].
+ */
+export interface ContagemPBAC {
+  externo: [number, number, number]; // absorvente: 1, 5, 20 pontos
+  interno: [number, number, number]; // absorvente interno: 1, 5, 10 pontos
+  coagulosPequenos: number; // 1 ponto (tamanho de uma moeda de 1 real ou menor)
+  coagulosGrandes: number; // 5 pontos
+  vazamentos: number; // 5 pontos por vez que vazou
+}
+
+/** Acima de 100 pontos no ciclo, a escala aponta sangramento menstrual intenso. */
+export const LIMITE_PBAC = 100;
+
+export function pontosPBAC(c: ContagemPBAC): number {
+  const n = (x: number) => (Number.isFinite(x) && x > 0 ? Math.floor(x) : 0);
+  return (
+    n(c.externo[0]) * 1 + n(c.externo[1]) * 5 + n(c.externo[2]) * 20 +
+    n(c.interno[0]) * 1 + n(c.interno[1]) * 5 + n(c.interno[2]) * 10 +
+    n(c.coagulosPequenos) * 1 + n(c.coagulosGrandes) * 5 + n(c.vazamentos) * 5
+  );
 }
 
 export interface Ciclo {
@@ -17,6 +42,7 @@ export interface Ciclo {
   duracao: number | null; // dias até o próximo início (null no ciclo em andamento)
   diasDeMenstruacao: number;
   diasIntensos: number;
+  pbac: number | null; // soma da escala PBAC na menstruação, se houve contagem
 }
 
 const DIA = 86_400_000;
@@ -55,11 +81,13 @@ export function encontrarCiclos(registros: Registro[]): Ciclo[] {
       if (diasEntre(inicio, x.data) > 14) break;
       if (x.fluxo >= 1) diasDeMenstruacao = diasEntre(inicio, x.data) + 1;
     }
+    const contados = doCiclo.filter((x) => x.pbac && diasEntre(inicio, x.data) <= 14);
     return {
       inicio,
       duracao: proximo ? diasEntre(inicio, proximo) : null,
       diasDeMenstruacao,
       diasIntensos: doCiclo.filter((x) => x.fluxo >= 4).length,
+      pbac: contados.length ? contados.reduce((t, x) => t + pontosPBAC(x.pbac!), 0) : null,
     };
   });
 }
