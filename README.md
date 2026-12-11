@@ -35,6 +35,9 @@ regra aponta a diretriz de onde veio.
    com a escala PBAC** (Higham, O'Brien e Shaw, 1990), contando absorventes, coágulos e vazamentos.
    Mais de 100 pontos no ciclo marca "menstruação muito forte" mesmo quando a pessoa achou que era normal,
    o que é comum: quem sempre sangrou muito acha que aquilo é o padrão.
+   Com dois ciclos ou mais, o diário **prevê a próxima menstruação** (mediana dos últimos ciclos, com faixa)
+   e avisa quando começa a semana antes dela, que é a que mais ajuda a separar TPM de outros quadros.
+   Ciclos que variam mais de 7 dias deixam a previsão marcada como incerta. Não serve para evitar gravidez.
 3. **Resumo para a consulta:** mapa dos ciclos, hipóteses para conversar com o porquê e a fonte,
    e lista de sintomas com códigos HPO e CIAP-2. Imprime ou vira PDF.
 

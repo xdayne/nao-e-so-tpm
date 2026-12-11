@@ -146,3 +146,38 @@ export function classificarPadrao(p: PadraoSintoma): ClassePadrao {
   if (p.pos >= 1 && p.pre >= p.pos * 1.3) return "continuo_com_piora";
   return "continuo";
 }
+
+export interface Previsao {
+  proxima: string; // data mais provável do 1º dia
+  cedo: string; // faixa provável, pela variação dos últimos ciclos
+  tarde: string;
+  semanaAntes: [string, string]; // janela pré-menstrual prevista (a que o diário mais precisa)
+  ciclosUsados: number;
+  irregular: boolean; // variação acima de 7 dias: previsão pouco confiável
+}
+
+/**
+ * Previsão da próxima menstruação pela mediana dos últimos ciclos completos (até 6).
+ * Não serve como método para evitar gravidez: é só para lembrar de anotar a semana certa.
+ */
+export function preverProxima(ciclos: Ciclo[], hoje: string): Previsao | null {
+  const duracoes = ciclos.map((c) => c.duracao).filter((d): d is number => d !== null).slice(-6);
+  const atual = ciclos[ciclos.length - 1];
+  if (duracoes.length < 2 || !atual || atual.duracao !== null) return null;
+  const ordem = [...duracoes].sort((a, b) => a - b);
+  const meio = Math.floor(ordem.length / 2);
+  const mediana = ordem.length % 2 ? ordem[meio] : Math.round((ordem[meio - 1] + ordem[meio]) / 2);
+  let proxima = somarDias(atual.inicio, mediana);
+  // Se já passou da data e ainda não veio, a previsão anda junto com hoje.
+  if (proxima < hoje) proxima = hoje;
+  const variacao = ordem[ordem.length - 1] - ordem[0];
+  const folga = Math.max(2, Math.ceil(variacao / 2));
+  return {
+    proxima,
+    cedo: somarDias(proxima, -folga),
+    tarde: somarDias(proxima, folga),
+    semanaAntes: [somarDias(proxima, -7), somarDias(proxima, -1)],
+    ciclosUsados: duracoes.length,
+    irregular: variacao > 7,
+  };
+}

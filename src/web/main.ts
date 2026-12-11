@@ -1,7 +1,7 @@
 import "./estilo.css";
 import { ALARMES, NOMES_GRUPO, QUADROS, SINTOMAS, quadroPorId, sintomaPorId, type Grupo } from "../motor/catalogo.ts";
 import { avaliar, type Perfil, type RelatoCiclo } from "../motor/avaliar.ts";
-import { LIMITE_PBAC, pontosPBAC, somarDias, type ContagemPBAC, type Registro } from "../motor/ciclos.ts";
+import { encontrarCiclos, LIMITE_PBAC, pontosPBAC, preverProxima, somarDias, type ContagemPBAC, type Registro } from "../motor/ciclos.ts";
 import { resumoTexto, sintomasRegistrados } from "../motor/relatorio.ts";
 import { LEGENDA_FLUXO, LEGENDA_SINTOMA, linhasFolha } from "../motor/folha.ts";
 import * as db from "./armazenamento.ts";
@@ -197,6 +197,7 @@ function diario() {
     : "";
   return `
   <h1>Diário</h1>
+  ${avisoPrevisao(p)}
   ${formPerfil(p)}
   <form id="form-dia">
     <div class="linha"><div><label for="data">Dia</label>
@@ -288,6 +289,21 @@ function relatorio() {
 }
 
 /** Folha de papel para quem não tem celular, ou prefere anotar à mão. Um mês por folha. */
+const ddmm = (d: string) => `${d.slice(8, 10)}/${d.slice(5, 7)}`;
+
+/** Lembra quando vem a próxima menstruação e, principalmente, a semana antes, que é a que mais importa anotar. */
+function avisoPrevisao(p: Perfil | null) {
+  if (p?.usaHormonio) return "";
+  const prev = preverProxima(encontrarCiclos(db.lerDiario()), hoje());
+  if (!prev) return "";
+  const naSemana = hoje() >= prev.semanaAntes[0] && hoje() <= prev.semanaAntes[1];
+  return `<p class="previsao" role="status">
+    Próxima menstruação: por volta de <strong>${ddmm(prev.proxima)}</strong> (entre ${ddmm(prev.cedo)} e ${ddmm(prev.tarde)}).
+    ${naSemana ? "<strong>Você está na semana antes dela:</strong> é a semana que mais ajuda a separar TPM de outros quadros. Tente anotar todos os dias." : `A semana antes, de ${ddmm(prev.semanaAntes[0])} a ${ddmm(prev.semanaAntes[1])}, é a que mais importa anotar.`}
+    ${prev.irregular ? "Seus ciclos variam mais de 7 dias, então a data é incerta. Essa variação também é uma informação para a consulta." : ""}
+    <span class="nota">Não serve para evitar gravidez.</span></p>`;
+}
+
 /** Contagem opcional pela escala PBAC: mede o sangramento em vez de só "achar" que foi forte. */
 function camposPBAC(c?: ContagemPBAC) {
   const num = (nome: string, rotulo: string, valor = 0) =>

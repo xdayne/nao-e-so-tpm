@@ -83,3 +83,6 @@ details.pbac { background:#fff; border:1px solid var(--linha); border-radius:10p
   .folha p { margin:2pt 0; }
   body { background:#fff; font-size:12pt; } main { max-width:none; }
 }
+
+.previsao { background:#f3edf9; border:1px solid #b9a6d1; border-radius:10px; padding:12px 14px; }
+.previsao .nota { display:block; margin-top:4px; }
