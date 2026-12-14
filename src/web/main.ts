@@ -3,6 +3,7 @@ import { ALARMES, NOMES_GRUPO, QUADROS, SINTOMAS, quadroPorId, sintomaPorId, typ
 import { avaliar, type Perfil, type RelatoCiclo } from "../motor/avaliar.ts";
 import { encontrarCiclos, LIMITE_PBAC, pontosPBAC, preverProxima, somarDias, type ContagemPBAC, type Registro } from "../motor/ciclos.ts";
 import { resumoTexto, sintomasRegistrados } from "../motor/relatorio.ts";
+import { diarioEmCsv } from "../motor/planilha.ts";
 import { LEGENDA_FLUXO, LEGENDA_SINTOMA, linhasFolha } from "../motor/folha.ts";
 import * as db from "./armazenamento.ts";
 
@@ -221,6 +222,7 @@ function diario() {
   <details><summary>Seus dados</summary>
     <p>Ficam só neste aparelho. Faça uma cópia para não perder.</p>
     <button type="button" class="secundario" data-acao="exportar">Baixar cópia</button>
+    <button type="button" class="secundario" data-acao="planilha">Baixar planilha (Excel)</button>
     <label class="botao secundario">Restaurar cópia <input type="file" id="importar" accept="application/json" hidden></label>
     <button type="button" class="perigo" data-acao="apagar">Apagar tudo</button>
   </details>`;
@@ -468,6 +470,12 @@ app.addEventListener("click", async (e) => {
   if (acao === "copiar") {
     await navigator.clipboard.writeText(app.querySelector("#resumo")!.textContent!);
     b.textContent = "Copiado";
+  }
+  if (acao === "planilha") {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([diarioEmCsv(db.lerDiario())], { type: "text/csv;charset=utf-8" }));
+    a.download = `diario-${hoje()}.csv`;
+    a.click();
   }
   if (acao === "exportar") {
     const a = document.createElement("a");

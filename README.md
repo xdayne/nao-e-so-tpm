@@ -38,6 +38,8 @@ regra aponta a diretriz de onde veio.
    Com dois ciclos ou mais, o diário **prevê a próxima menstruação** (mediana dos últimos ciclos, com faixa)
    e avisa quando começa a semana antes dela, que é a que mais ajuda a separar TPM de outros quadros.
    Ciclos que variam mais de 7 dias deixam a previsão marcada como incerta. Não serve para evitar gravidez.
+   O diário também sai em **planilha** (CSV que abre no Excel e no Google Planilhas): uma linha por dia,
+   uma coluna por sintoma com o código HPO, para a médica, para pesquisa ou para a própria pessoa fazer gráficos.
 3. **Resumo para a consulta:** mapa dos ciclos, hipóteses para conversar com o porquê e a fonte,
    e lista de sintomas com códigos HPO e CIAP-2. Imprime ou vira PDF.
 
