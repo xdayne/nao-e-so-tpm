@@ -4,6 +4,7 @@ import { avaliar, type Perfil, type RelatoCiclo } from "../motor/avaliar.ts";
 import { encontrarCiclos, LIMITE_PBAC, pontosPBAC, preverProxima, somarDias, type ContagemPBAC, type Registro } from "../motor/ciclos.ts";
 import { resumoTexto, sintomasRegistrados } from "../motor/relatorio.ts";
 import { diarioEmCsv } from "../motor/planilha.ts";
+import { lembreteDiarioIcs } from "../motor/lembrete.ts";
 import { LEGENDA_FLUXO, LEGENDA_SINTOMA, linhasFolha } from "../motor/folha.ts";
 import * as db from "./armazenamento.ts";
 
@@ -219,6 +220,13 @@ function diario() {
     <p id="salvo" aria-live="polite"></p>
   </form>
   <p>Dias registrados: ${db.lerDiario().length}. <a href="#/relatorio">Ver o resumo</a> · <a href="#/folha">Imprimir diário em papel</a></p>
+  <details><summary>Lembrete diário na agenda</summary>
+    <p>Baixe um evento que se repete todo dia na agenda do seu celular. O título é só "Diário (1 minuto)",
+    para não aparecer nada de saúde na tela bloqueada.</p>
+    <div class="linha"><div><label for="hora-lembrete">Horário</label>
+      <input id="hora-lembrete" type="time" value="21:00"></div></div>
+    <button type="button" class="secundario" data-acao="lembrete">Baixar lembrete (.ics)</button>
+  </details>
   <details><summary>Seus dados</summary>
     <p>Ficam só neste aparelho. Faça uma cópia para não perder.</p>
     <button type="button" class="secundario" data-acao="exportar">Baixar cópia</button>
@@ -470,6 +478,14 @@ app.addEventListener("click", async (e) => {
   if (acao === "copiar") {
     await navigator.clipboard.writeText(app.querySelector("#resumo")!.textContent!);
     b.textContent = "Copiado";
+  }
+  if (acao === "lembrete") {
+    const hora = (app.querySelector("#hora-lembrete") as HTMLInputElement).value || "21:00";
+    const url = `${location.origin}${location.pathname}#/diario`;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([lembreteDiarioIcs(hora, hoje(), url)], { type: "text/calendar;charset=utf-8" }));
+    a.download = "lembrete-diario.ics";
+    a.click();
   }
   if (acao === "planilha") {
     const a = document.createElement("a");
