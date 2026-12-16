@@ -144,6 +144,12 @@ npm run exportar   # atualiza catalogo/anotacoes.tsv
 ## Privacidade e ética
 
 - Dados de saúde são **dados sensíveis pela LGPD**. O diário não sai do aparelho.
+- **Senha do diário (opcional)**, para quem divide o celular: com ela ligada, diário e perfil ficam
+  cifrados no aparelho (PBKDF2-SHA256 com 250 mil iterações + AES-GCM 256, pela Web Crypto do navegador,
+  IV novo a cada gravação) e nada legível sobra no `localStorage`. O atlas e os sinais de alerta seguem
+  abertos. A senha não é guardada em lugar nenhum: esqueceu, só dá para apagar e restaurar uma cópia.
+  Um PIN curto não resiste a ataque de força bruta com o aparelho em mãos e tempo; a proteção é contra
+  o olhar de quem pega o celular emprestado (`src/web/cofre.ts`).
 - O texto livre só vai para a IA se a função estiver ligada e a pessoa usar, sem nome, e não é guardado.
 - Validar com pacientes reais exige aprovação de **Comitê de Ética em Pesquisa (CEP)**. Esta versão foi
   validada só com casos simulados. O próximo passo é a revisão clínica do catálogo por uma ginecologista

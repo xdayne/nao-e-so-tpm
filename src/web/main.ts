@@ -233,6 +233,47 @@ function diario() {
     <button type="button" class="secundario" data-acao="planilha">Baixar planilha (Excel)</button>
     <label class="botao secundario">Restaurar cópia <input type="file" id="importar" accept="application/json" hidden></label>
     <button type="button" class="perigo" data-acao="apagar">Apagar tudo</button>
+  </details>
+  ${painelSenha()}`;
+}
+
+// ---------- senha do diário ----------
+
+function painelSenha() {
+  if (db.temSenha())
+    return `<details><summary>Senha do diário (ligada)</summary>
+    <p>O diário fica cifrado neste aparelho e só abre com a sua senha.</p>
+    <button type="button" class="secundario" data-acao="trancar">Trancar agora</button>
+    <button type="button" class="secundario" data-acao="tirar-senha">Tirar a senha</button>
+  </details>`;
+  return `<details><summary>Proteger o diário com senha</summary>
+    <p>Para quem divide o celular. O diário fica cifrado e só abre com a senha.
+    <strong>Se esquecer a senha, não tem como recuperar</strong>: baixe uma cópia antes.</p>
+    <form id="form-senha-nova" class="linha">
+      <div><label for="pin-novo">Senha (4 a 8 números)</label>
+        <input id="pin-novo" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password" required></div>
+      <div><label for="pin-confirma">Repita a senha</label>
+        <input id="pin-confirma" name="confirma" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password" required></div>
+      <button type="submit">Ligar a senha</button>
+    </form>
+    <p id="aviso-senha" role="alert"></p>
+  </details>`;
+}
+
+function telaTrancada() {
+  return `
+  <h1>Diário trancado</h1>
+  <p>Digite a sua senha para abrir o diário. O atlas e os sinais de alerta continuam abertos para todos.</p>
+  <form id="form-destrancar" class="linha">
+    <div><label for="pin">Senha</label>
+      <input id="pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="current-password" required></div>
+    <button type="submit">Abrir</button>
+  </form>
+  <p id="aviso-senha" role="alert"></p>
+  <details><summary>Esqueci a senha</summary>
+    <p>A senha não fica guardada em lugar nenhum, então não dá para recuperar. Você pode apagar o diário
+    deste aparelho e começar de novo (ou restaurar uma cópia que tenha baixado antes).</p>
+    <button type="button" class="perigo" data-acao="apagar">Apagar o diário e a senha</button>
   </details>`;
 }
 
@@ -393,6 +434,7 @@ function rota() {
   else if (partes[0] === "atlas" && partes[1] === "sintoma") html = paginaSintoma(partes[2]);
   else if (partes[0] === "atlas") html = atlas();
   else if (partes[0] === "alarmes") html = alarmes();
+  else if (["diario", "relatorio", "folha"].includes(partes[0]) && db.trancado()) html = telaTrancada();
   else if (partes[0] === "diario") html = diario();
   else if (partes[0] === "relatorio") html = relatorio();
   else if (partes[0] === "folha") html = folha();
@@ -422,6 +464,16 @@ app.addEventListener("submit", (e) => {
   e.preventDefault();
   const f = e.target as HTMLFormElement;
   const d = new FormData(f);
+  const aviso = (t: string) => (app.querySelector("#aviso-senha")!.textContent = t);
+  if (f.id === "form-destrancar") {
+    aviso("Abrindo...");
+    db.destrancar(String(d.get("pin"))).then((ok) => (ok ? rota() : aviso("Senha errada. Tente de novo.")));
+  }
+  if (f.id === "form-senha-nova") {
+    if (d.get("pin") !== d.get("confirma")) return void aviso("As duas senhas não batem.");
+    aviso("Cifrando...");
+    db.ativarSenha(String(d.get("pin"))).then(rota, (erro: Error) => aviso(erro.message));
+  }
   if (f.id === "form-perfil") {
     db.salvarPerfil({
       idade: Number(d.get("idade")),
@@ -475,6 +527,14 @@ app.addEventListener("click", async (e) => {
     speechSynthesis.speak(fala);
   }
   if (acao === "imprimir") print();
+  if (acao === "trancar") {
+    await db.trancar();
+    rota();
+  }
+  if (acao === "tirar-senha" && confirm("Tirar a senha? O diário volta a ficar sem cifra neste aparelho.")) {
+    await db.tirarSenha();
+    rota();
+  }
   if (acao === "copiar") {
     await navigator.clipboard.writeText(app.querySelector("#resumo")!.textContent!);
     b.textContent = "Copiado";
