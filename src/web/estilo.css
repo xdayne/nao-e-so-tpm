@@ -31,13 +31,14 @@ h2 { font-size:1.3rem; margin-top:1.6em; }
 label { display:block; font-weight:600; margin:10px 0 4px; }
 input[type=number], input[type=date], input[type=search], textarea { width:100%; padding:10px; font:inherit; border:1px solid #8b8190; border-radius:8px; background:#fff; }
 .linha { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
-fieldset { border:1px solid var(--linha); border-radius:10px; margin:16px 0; padding:8px 14px 14px; background:#fff; }
+fieldset { border:1px solid var(--linha); border-radius:10px; margin:16px 0; padding:8px 14px 14px; background:#fff; min-width:0; }
 legend { font-weight:700; padding:0 6px; }
 .caixa { display:flex; gap:10px; align-items:flex-start; font-weight:400; margin:8px 0; }
 .caixa input { width:22px; height:22px; margin-top:3px; flex:none; }
 .sintoma { padding:8px 0; border-top:1px solid #eee5dc; } .sintoma:first-of-type { border-top:0; }
 .escala { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:6px; }
 .escala.larga { grid-template-columns:repeat(5,1fr); }
+@media (max-width:380px) { .escala.larga { grid-template-columns:repeat(3,1fr); } }
 .escala label { margin:0; font-weight:500; font-size:.85rem; }
 .escala input { position:absolute; opacity:0; }
 .escala span { display:block; text-align:center; padding:9px 2px; border:1px solid #8b8190; border-radius:8px; background:#fff; cursor:pointer; }
