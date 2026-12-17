@@ -1,7 +1,7 @@
 import "./estilo.css";
 import { ALARMES, NOMES_GRUPO, QUADROS, SINTOMAS, quadroPorId, sintomaPorId, type Grupo } from "../motor/catalogo.ts";
 import { avaliar, type Perfil, type RelatoCiclo } from "../motor/avaliar.ts";
-import { encontrarCiclos, LIMITE_PBAC, pontosPBAC, preverProxima, somarDias, type ContagemPBAC, type Registro } from "../motor/ciclos.ts";
+import { avaliarRegularidade, encontrarCiclos, LIMITE_PBAC, pontosPBAC, preverProxima, somarDias, type ContagemPBAC, type Registro } from "../motor/ciclos.ts";
 import { resumoTexto, sintomasRegistrados } from "../motor/relatorio.ts";
 import { diarioEmCsv } from "../motor/planilha.ts";
 import { lembreteDiarioIcs } from "../motor/lembrete.ts";
@@ -330,6 +330,7 @@ function relatorio() {
   ${alarmesHtml}
   ${av.avisos.map((a) => `<p class="aviso">${esc(a)}</p>`).join("")}
   ${grade(regs)}
+  ${blocoRegularidade(av.ciclos, p)}
   <h2>Hipóteses para conversar</h2>
   <p class="nota">Não é diagnóstico. São quadros que combinam com o que você registrou, seguindo regras publicadas com fonte.</p>
   ${hip}
@@ -337,6 +338,18 @@ function relatorio() {
   <pre id="resumo">${esc(resumoTexto(av, p, regs))}</pre>
   <button type="button" data-acao="imprimir">Imprimir ou salvar em PDF</button>
   <button type="button" class="secundario" data-acao="copiar">Copiar texto</button>`;
+}
+
+/** Como o ciclo se compara aos parâmetros de sangramento normal da FIGO (2018). */
+function blocoRegularidade(ciclos: Parameters<typeof avaliarRegularidade>[0], p: Perfil) {
+  if (p.usaHormonio) return "";
+  const r = avaliarRegularidade(ciclos, p.idade);
+  if (!r) return `<p class="nota">Com 3 ciclos completos no diário, aparece aqui se o seu ciclo está dentro do esperado.</p>`;
+  return `<section aria-labelledby="t-ciclo"><h2 id="t-ciclo">Seu ciclo</h2>
+    <p>Últimos ${r.ciclosUsados} ciclos: duram em geral <strong>${r.mediana} dias</strong> e variam
+    <strong>${r.variacao} dias</strong> entre o mais curto e o mais longo.</p>
+    ${r.achados.length ? `<ul>${r.achados.map((a) => `<li>${esc(a)}</li>`).join("")}</ul><p>Vale mostrar isso na consulta.</p>` : "<p>Dentro do esperado: de 24 a 38 dias, com pouca variação.</p>"}
+    <p class="nota">Parâmetros de sangramento normal da FIGO (Munro et al., 2018).</p></section>`;
 }
 
 /** Folha de papel para quem não tem celular, ou prefere anotar à mão. Um mês por folha. */

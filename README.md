@@ -95,6 +95,12 @@ Regras fixas, sem IA e sem porcentagem:
    Método hormonal desliga a análise de duração do ciclo. Gestação e pós-parto ficam fora do escopo.
 6. **Alarmes** passam na frente de tudo (CVV 188, SAMU 192, pronto-socorro, consulta em dias).
 
+**Seu ciclo (FIGO 2018):** com 3 ciclos completos, o resumo compara o ciclo com os parâmetros de sangramento
+normal da FIGO (Munro et al., 2018): duração típica (mediana) de 24 a 38 dias, variação de até 7 dias entre o
+ciclo mais curto e o mais longo (até 9 entre 18 e 25 anos e entre 42 e 45) e menstruação de até 8 dias. O que
+sair do esperado aparece em frases simples na tela e no texto para levar à consulta. É uma descrição, não entra
+na pontuação das hipóteses.
+
 Com menos de 2 ciclos completos, hipóteses que dependem do padrão aparecem como **preliminares**.
 
 ## Onde entra a IA (`src/ia/`, opcional)

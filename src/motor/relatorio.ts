@@ -1,7 +1,7 @@
 // Resumo em texto para levar à consulta (também usado na versão impressa).
 import { sintomaPorId } from "./catalogo.ts";
 import type { Avaliacao, Perfil } from "./avaliar.ts";
-import { LIMITE_PBAC, type Registro } from "./ciclos.ts";
+import { avaliarRegularidade, LIMITE_PBAC, type Registro } from "./ciclos.ts";
 
 export interface LinhaSintoma {
   id: string;
@@ -36,6 +36,14 @@ export function resumoTexto(av: Avaliacao, perfil: Perfil, registros: Registro[]
   l.push(`Idade: ${perfil.idade} anos. Dias registrados: ${registros.length}. Ciclos identificados: ${av.ciclos.length}.`);
   const duracoes = av.ciclos.map((c) => c.duracao).filter((d) => d !== null);
   if (duracoes.length) l.push(`Duração dos ciclos (dias): ${duracoes.join(", ")}.`);
+  const reg = perfil.usaHormonio ? null : avaliarRegularidade(av.ciclos, perfil.idade);
+  if (reg) {
+    l.push(
+      reg.achados.length
+        ? `Ciclo pelos parâmetros da FIGO (2018): ${reg.achados.join(" ")}`
+        : `Ciclo pelos parâmetros da FIGO (2018): dentro do esperado (mediana ${reg.mediana} dias, variação ${reg.variacao}).`,
+    );
+  }
   if (perfil.usaHormonio) l.push("Usa método hormonal.");
   const comPbac = av.ciclos.filter((c) => c.pbac !== null);
   if (comPbac.length) {

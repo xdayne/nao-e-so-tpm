@@ -181,3 +181,39 @@ export function preverProxima(ciclos: Ciclo[], hoje: string): Previsao | null {
     irregular: variacao > 7,
   };
 }
+
+export interface Regularidade {
+  ciclosUsados: number;
+  mediana: number;
+  variacao: number; // diferença entre o ciclo mais longo e o mais curto
+  limiteVariacao: number;
+  frequencia: "frequente" | "normal" | "infrequente"; // < 24, 24 a 38, > 38 dias
+  regular: boolean;
+  menstruacaoLonga: number; // ciclos com mais de 8 dias de sangramento
+  achados: string[]; // frases simples; vazio quando tudo está dentro do esperado
+}
+
+/**
+ * Compara os ciclos com os parâmetros de sangramento normal da FIGO (Munro et al., 2018):
+ * frequência de 24 a 38 dias, duração de até 8 dias e variação entre o ciclo mais curto e o
+ * mais longo de até 7 dias (até 9 dias entre 18 e 25 anos e entre 42 e 45, quando a variação
+ * é naturalmente maior). Precisa de pelo menos 3 ciclos completos.
+ */
+export function avaliarRegularidade(ciclos: Ciclo[], idade: number): Regularidade | null {
+  const completos = ciclos.filter((c) => c.duracao !== null).slice(-6);
+  if (completos.length < 3) return null;
+  const d = completos.map((c) => c.duracao!).sort((a, b) => a - b);
+  const meio = Math.floor(d.length / 2);
+  const mediana = d.length % 2 ? d[meio] : Math.round((d[meio - 1] + d[meio]) / 2);
+  const variacao = d[d.length - 1] - d[0];
+  const limiteVariacao = (idade >= 18 && idade <= 25) || (idade >= 42 && idade <= 45) ? 9 : 7;
+  const frequencia = mediana < 24 ? "frequente" : mediana > 38 ? "infrequente" : "normal";
+  const menstruacaoLonga = completos.filter((c) => c.diasDeMenstruacao > 8).length;
+  const regular = variacao <= limiteVariacao;
+  const achados: string[] = [];
+  if (frequencia === "frequente") achados.push(`Ciclos curtos (mediana de ${mediana} dias; o esperado é de 24 a 38).`);
+  if (frequencia === "infrequente") achados.push(`Ciclos longos (mediana de ${mediana} dias; o esperado é de 24 a 38).`);
+  if (!regular) achados.push(`Ciclos irregulares: variam ${variacao} dias entre o mais curto e o mais longo (até ${limiteVariacao} é o esperado na sua idade).`);
+  if (menstruacaoLonga) achados.push(`${menstruacaoLonga} menstruação(ões) com mais de 8 dias de sangramento.`);
+  return { ciclosUsados: completos.length, mediana, variacao, limiteVariacao, frequencia, regular, menstruacaoLonga, achados };
+}
