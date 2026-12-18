@@ -5,7 +5,7 @@ import { avaliarRegularidade, encontrarCiclos, LIMITE_PBAC, pontosPBAC, preverPr
 import { resumoTexto, sintomasRegistrados } from "../motor/relatorio.ts";
 import { diarioEmCsv } from "../motor/planilha.ts";
 import { diarioEmFhir } from "../motor/fhir.ts";
-import { lembreteDiarioIcs } from "../motor/lembrete.ts";
+import { lembreteDiarioIcs, previsaoIcs } from "../motor/lembrete.ts";
 import { LEGENDA_FLUXO, LEGENDA_SINTOMA, linhasFolha } from "../motor/folha.ts";
 import * as db from "./armazenamento.ts";
 
@@ -369,7 +369,8 @@ function avisoPrevisao(p: Perfil | null) {
     Próxima menstruação: por volta de <strong>${ddmm(prev.proxima)}</strong> (entre ${ddmm(prev.cedo)} e ${ddmm(prev.tarde)}).
     ${naSemana ? "<strong>Você está na semana antes dela:</strong> é a semana que mais ajuda a separar TPM de outros quadros. Tente anotar todos os dias." : `A semana antes, de ${ddmm(prev.semanaAntes[0])} a ${ddmm(prev.semanaAntes[1])}, é a que mais importa anotar.`}
     ${prev.irregular ? "Seus ciclos variam mais de 7 dias, então a data é incerta. Essa variação também é uma informação para a consulta." : ""}
-    <span class="nota">Não serve para evitar gravidez.</span></p>`;
+    <span class="nota">Não serve para evitar gravidez.</span>
+    <button type="button" class="secundario" data-acao="previsao-agenda">Pôr na agenda do celular</button></p>`;
 }
 
 /** Contagem opcional pela escala PBAC: mede o sangramento em vez de só "achar" que foi forte. */
@@ -562,6 +563,14 @@ app.addEventListener("click", async (e) => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([lembreteDiarioIcs(hora, hoje(), url)], { type: "text/calendar;charset=utf-8" }));
     a.download = "lembrete-diario.ics";
+    a.click();
+  }
+  if (acao === "previsao-agenda") {
+    const prev = preverProxima(encontrarCiclos(db.lerDiario()), hoje());
+    if (!prev) return;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([previsaoIcs(prev, `${location.origin}${location.pathname}#/diario`)], { type: "text/calendar;charset=utf-8" }));
+    a.download = "proximo-ciclo.ics";
     a.click();
   }
   if (acao === "fhir") {

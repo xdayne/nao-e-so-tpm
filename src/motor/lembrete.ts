@@ -33,3 +33,33 @@ export function lembreteDiarioIcs(hora: string, hoje: string, url = ""): string 
     "END:VCALENDAR",
   ].join("\r\n") + "\r\n";
 }
+
+/**
+ * Previsão do próximo ciclo na agenda: um evento de dia inteiro para a semana antes (a que mais
+ * importa anotar) e outro para a faixa provável da menstruação. Títulos neutros, sem palavra de saúde.
+ */
+export function previsaoIcs(p: { cedo: string; tarde: string; semanaAntes: [string, string] }, url = ""): string {
+  const d = (s: string) => s.replace(/-/g, "");
+  const depois = (s: string) => new Date(Date.parse(s) + 86_400_000).toISOString().slice(0, 10).replace(/-/g, "");
+  const carimbo = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+  const evento = (uid: string, inicio: string, fimInclusivo: string, titulo: string, descricao: string, alarme: boolean) => [
+    "BEGIN:VEVENT",
+    `UID:${uid}-${d(inicio)}@nao-e-so-tpm`,
+    `DTSTAMP:${carimbo}`,
+    `DTSTART;VALUE=DATE:${d(inicio)}`,
+    `DTEND;VALUE=DATE:${depois(fimInclusivo)}`, // DTEND de dia inteiro é exclusivo
+    `SUMMARY:${titulo}`,
+    `DESCRIPTION:${descricao}${url ? `\\n${url}` : ""}`,
+    "TRANSP:TRANSPARENT",
+    ...(alarme ? ["BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:PT9H", `DESCRIPTION:${titulo}`, "END:VALARM"] : []),
+    "END:VEVENT",
+  ];
+  return [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Nao e so TPM//PT-BR",
+    ...evento("semana", p.semanaAntes[0], p.semanaAntes[1], "Semana de anotar", "Anote todos os dias desta semana.", true),
+    ...evento("ciclo", p.cedo, p.tarde, "Ciclo", "Faixa prevista. Não serve para evitar gravidez.", false),
+    "END:VCALENDAR",
+  ].join("\r\n") + "\r\n";
+}

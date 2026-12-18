@@ -38,6 +38,9 @@ regra aponta a diretriz de onde veio.
    Com dois ciclos ou mais, o diário **prevê a próxima menstruação** (mediana dos últimos ciclos, com faixa)
    e avisa quando começa a semana antes dela, que é a que mais ajuda a separar TPM de outros quadros.
    Ciclos que variam mais de 7 dias deixam a previsão marcada como incerta. Não serve para evitar gravidez.
+   O botão **"Pôr na agenda do celular"** baixa um .ics com dois eventos de dia inteiro: a semana antes (com
+   lembrete de manhã) e a faixa provável. Os títulos são neutros ("Semana de anotar", "Ciclo") para não expor
+   nada na tela bloqueada.
    Para não esquecer, há um **lembrete diário** que vai para a agenda do próprio celular (.ics que se repete
    todo dia, no horário escolhido), sem servidor e com título neutro ("Diário (1 minuto)"), para não expor
    nada de saúde na tela bloqueada.
