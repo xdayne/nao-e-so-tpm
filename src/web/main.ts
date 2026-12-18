@@ -4,6 +4,7 @@ import { avaliar, type Perfil, type RelatoCiclo } from "../motor/avaliar.ts";
 import { avaliarRegularidade, encontrarCiclos, LIMITE_PBAC, pontosPBAC, preverProxima, somarDias, type ContagemPBAC, type Registro } from "../motor/ciclos.ts";
 import { resumoTexto, sintomasRegistrados } from "../motor/relatorio.ts";
 import { diarioEmCsv } from "../motor/planilha.ts";
+import { diarioEmFhir } from "../motor/fhir.ts";
 import { lembreteDiarioIcs } from "../motor/lembrete.ts";
 import { LEGENDA_FLUXO, LEGENDA_SINTOMA, linhasFolha } from "../motor/folha.ts";
 import * as db from "./armazenamento.ts";
@@ -231,6 +232,9 @@ function diario() {
     <p>Ficam só neste aparelho. Faça uma cópia para não perder.</p>
     <button type="button" class="secundario" data-acao="exportar">Baixar cópia</button>
     <button type="button" class="secundario" data-acao="planilha">Baixar planilha (Excel)</button>
+    <button type="button" class="secundario" data-acao="fhir">Baixar para prontuário (FHIR)</button>
+    <p class="nota">O arquivo FHIR é o formato padrão de troca de dados de saúde: sintomas com códigos HPO,
+    sem seu nome. Entregue só a quem for cuidar de você.</p>
     <label class="botao secundario">Restaurar cópia <input type="file" id="importar" accept="application/json" hidden></label>
     <button type="button" class="perigo" data-acao="apagar">Apagar tudo</button>
   </details>
@@ -558,6 +562,12 @@ app.addEventListener("click", async (e) => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([lembreteDiarioIcs(hora, hoje(), url)], { type: "text/calendar;charset=utf-8" }));
     a.download = "lembrete-diario.ics";
+    a.click();
+  }
+  if (acao === "fhir") {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(diarioEmFhir(db.lerDiario()), null, 2)], { type: "application/fhir+json" }));
+    a.download = `diario-fhir-${hoje()}.json`;
     a.click();
   }
   if (acao === "planilha") {

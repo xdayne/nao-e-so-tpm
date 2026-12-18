@@ -150,6 +150,9 @@ npm run exportar   # atualiza catalogo/anotacoes.tsv
 ## Privacidade e ética
 
 - Dados de saúde são **dados sensíveis pela LGPD**. O diário não sai do aparelho.
+- **Exportação em FHIR R4** (`src/motor/fhir.ts`): o diário sai como Bundle de Observations, com sintomas
+  codificados em HPO, intensidade em SNOMED CT, fluxo menstrual em LOINC (49033-4) e pontos PBAC. Não leva
+  Patient nem nome: a pessoa escolhe para quem entregar. É exportação simples, ainda sem os perfis da RNDS.
 - **Senha do diário (opcional)**, para quem divide o celular: com ela ligada, diário e perfil ficam
   cifrados no aparelho (PBKDF2-SHA256 com 250 mil iterações + AES-GCM 256, pela Web Crypto do navegador,
   IV novo a cada gravação) e nada legível sobra no `localStorage`. O atlas e os sinais de alerta seguem
