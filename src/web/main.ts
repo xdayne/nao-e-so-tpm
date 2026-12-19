@@ -6,6 +6,7 @@ import { resumoTexto, sintomasRegistrados } from "../motor/relatorio.ts";
 import { diarioEmCsv } from "../motor/planilha.ts";
 import { diarioEmFhir } from "../motor/fhir.ts";
 import { lembreteDiarioIcs, previsaoIcs } from "../motor/lembrete.ts";
+import { compararTratamento, type Comparacao } from "../motor/tratamento.ts";
 import { LEGENDA_FLUXO, LEGENDA_SINTOMA, linhasFolha } from "../motor/folha.ts";
 import * as db from "./armazenamento.ts";
 
@@ -335,6 +336,7 @@ function relatorio() {
   ${av.avisos.map((a) => `<p class="aviso">${esc(a)}</p>`).join("")}
   ${grade(regs)}
   ${blocoRegularidade(av.ciclos, p)}
+  ${blocoTratamento(regs, p)}
   <h2>Hipóteses para conversar</h2>
   <p class="nota">Não é diagnóstico. São quadros que combinam com o que você registrou, seguindo regras publicadas com fonte.</p>
   ${hip}
@@ -342,6 +344,31 @@ function relatorio() {
   <pre id="resumo">${esc(resumoTexto(av, p, regs))}</pre>
   <button type="button" data-acao="imprimir">Imprimir ou salvar em PDF</button>
   <button type="button" class="secundario" data-acao="copiar">Copiar texto</button>`;
+}
+
+/** Antes e depois do tratamento: o que a própria pessoa anotou, para ver com o médico se está funcionando. */
+function blocoTratamento(regs: Registro[], p: Perfil) {
+  const t = p.tratamento;
+  const c = t ? compararTratamento(regs, t.inicio) : null;
+  const seta = { melhorou: "melhorou", piorou: "piorou", parecido: "parecido" };
+  const tabela = (c: Comparacao) => `<table class="tabela-tratamento">
+    <caption>Média de 0 (nada) a 3 (forte). ${c.diasAntes} dias anotados antes, ${c.diasDepois} depois.</caption>
+    <thead><tr><th scope="col">Sintoma</th><th scope="col">Antes</th><th scope="col">Depois</th><th scope="col">Como ficou</th></tr></thead>
+    <tbody>${c.sintomas
+      .map((s) => `<tr class="${s.direcao}"><th scope="row">${esc(s.nome)}</th><td>${s.antes.toFixed(1).replace(".", ",")}</td><td>${s.depois.toFixed(1).replace(".", ",")}</td><td>${seta[s.direcao]}</td></tr>`)
+      .join("")}</tbody></table>`;
+  return `<section aria-labelledby="t-trat"><h2 id="t-trat">Antes e depois do tratamento</h2>
+    <p>Começou um remédio, pílula, DIU, terapia ou outra mudança? Diga quando. O app compara a média de cada sintoma
+    nos dias antes (até 90) com os dias depois. Ajuda você e o médico a ver se está funcionando.</p>
+    <form id="form-tratamento" class="linha-form">
+      <div><label for="trat-inicio">Comecei em</label><input id="trat-inicio" name="inicio" type="date" value="${t?.inicio ?? ""}"></div>
+      <div><label for="trat-nome">O quê (opcional)</label><input id="trat-nome" name="nome" type="text" maxlength="60" value="${esc(t?.nome ?? "")}"></div>
+      <button type="submit" class="secundario">${t ? "Atualizar" : "Comparar"}</button>
+    </form>
+    ${t && !c ? `<p class="nota">Ainda faltam dias: são precisos pelo menos 7 dias anotados antes e 7 depois.</p>` : ""}
+    ${c ? (c.sintomas.length ? tabela(c) : "<p>Nenhum sintoma anotado nesse período.</p>") : ""}
+    ${c ? `<p class="nota">Muitos tratamentos levam de 1 a 3 ciclos para fazer efeito. Não pare nem mude remédio sem falar com quem receitou.</p>` : ""}
+  </section>`;
 }
 
 /** Como o ciclo se compara aos parâmetros de sangramento normal da FIGO (2018). */
@@ -492,6 +519,13 @@ app.addEventListener("submit", (e) => {
     aviso("Cifrando...");
     db.ativarSenha(String(d.get("pin"))).then(rota, (erro: Error) => aviso(erro.message));
   }
+  if (f.id === "form-tratamento") {
+    const p = db.lerPerfil()!;
+    const inicio = String(d.get("inicio") ?? "");
+    const nome = String(d.get("nome") ?? "").trim();
+    db.salvarPerfil({ ...p, tratamento: inicio ? { inicio, nome: nome || undefined } : undefined });
+    rota();
+  }
   if (f.id === "form-perfil") {
     db.salvarPerfil({
       idade: Number(d.get("idade")),
@@ -503,6 +537,7 @@ app.addEventListener("submit", (e) => {
       relatoCiclo: (d.get("ciclo") as RelatoCiclo) ?? "nao_sei",
       sintomasPerfil: d.getAll("perfil") as string[],
       alarmes: d.getAll("alarme") as string[],
+      tratamento: db.lerPerfil()?.tratamento,
     });
     rota();
   }

@@ -106,6 +106,14 @@ na pontuação das hipóteses.
 
 Com menos de 2 ciclos completos, hipóteses que dependem do padrão aparecem como **preliminares**.
 
+## Antes e depois do tratamento
+
+No resumo, a pessoa diz quando começou um remédio, pílula, DIU, terapia ou outra mudança. O app compara a média
+de cada sintoma (0 a 3) nos dias anotados antes, até 90, com os dias depois, e marca o que melhorou, piorou ou ficou
+parecido (diferença de meio ponto). Pede pelo menos 7 dias de cada lado, e a comparação também vai no texto para a
+consulta. Responde à pergunta que o médico sempre faz no retorno, "e aí, melhorou?", com o que foi anotado e não com
+a memória. Não manda parar nem trocar remédio (`src/motor/tratamento.ts`).
+
 ## Onde entra a IA (`src/ia/`, opcional)
 
 "Descrever com suas palavras": a pessoa escreve "cólica que desce pra perna e dói pra evacuar" e o Claude

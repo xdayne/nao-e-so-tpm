@@ -25,6 +25,7 @@ export interface Perfil {
   relatoFluxoIntenso?: boolean;
   sintomasPerfil?: string[]; // ids de sintomas do tipo "perfil"
   alarmes?: string[]; // ids de alarmes respondidos com sim
+  tratamento?: { inicio: string; nome?: string }; // para comparar antes e depois
 }
 
 export type Nivel = "vale_conversar" | "fique_de_olho";

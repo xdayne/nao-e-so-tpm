@@ -1,6 +1,7 @@
 // Resumo em texto para levar à consulta (também usado na versão impressa).
 import { sintomaPorId } from "./catalogo.ts";
 import type { Avaliacao, Perfil } from "./avaliar.ts";
+import { compararTratamento, linhasTratamento } from "./tratamento.ts";
 import { avaliarRegularidade, LIMITE_PBAC, type Registro } from "./ciclos.ts";
 
 export interface LinhaSintoma {
@@ -53,6 +54,9 @@ export function resumoTexto(av: Avaliacao, perfil: Perfil, registros: Registro[]
         `${acima} ciclo(s) acima de ${LIMITE_PBAC}, limite que sugere sangramento intenso (Higham et al., 1990).`,
     );
   }
+
+  const trat = perfil.tratamento ? compararTratamento(registros, perfil.tratamento.inicio) : null;
+  if (trat) l.push("", ...linhasTratamento(trat, perfil.tratamento!.nome));
 
   if (av.alarmes.length) {
     l.push("", "SINAIS DE ALARME");
