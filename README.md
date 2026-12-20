@@ -106,6 +106,14 @@ na pontuação das hipóteses.
 
 Com menos de 2 ciclos completos, hipóteses que dependem do padrão aparecem como **preliminares**.
 
+## Remédio para dor por ciclo
+
+No diário, um campo opcional anota quantos comprimidos para dor a pessoa tomou no dia. O resumo mostra em quantos
+ciclos precisou, quantos dias e quantos comprimidos em média, e avisa quando foi preciso remédio por 3 dias ou mais
+em todos os ciclos completos (com pelo menos 2 ciclos). Cólica que pede remédio vários dias, ou que não passa com ele,
+está entre os sinais que a diretriz de endometriose da ESHRE (2022) manda investigar, e "você toma o quê, e quanto?"
+é pergunta certa da consulta. O número também vai para a planilha e para o texto da consulta.
+
 ## Antes e depois do tratamento
 
 No resumo, a pessoa diz quando começou um remédio, pílula, DIU, terapia ou outra mudança. O app compara a média

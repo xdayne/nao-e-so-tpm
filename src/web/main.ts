@@ -1,7 +1,7 @@
 import "./estilo.css";
 import { ALARMES, NOMES_GRUPO, QUADROS, SINTOMAS, quadroPorId, sintomaPorId, type Grupo } from "../motor/catalogo.ts";
 import { avaliar, type Perfil, type RelatoCiclo } from "../motor/avaliar.ts";
-import { avaliarRegularidade, encontrarCiclos, LIMITE_PBAC, pontosPBAC, preverProxima, somarDias, type ContagemPBAC, type Registro } from "../motor/ciclos.ts";
+import { avaliarRegularidade, encontrarCiclos, fraseAnalgesicos, resumoAnalgesicos, LIMITE_PBAC, pontosPBAC, preverProxima, somarDias, type ContagemPBAC, type Registro } from "../motor/ciclos.ts";
 import { resumoTexto, sintomasRegistrados } from "../motor/relatorio.ts";
 import { diarioEmCsv } from "../motor/planilha.ts";
 import { diarioEmFhir } from "../motor/fhir.ts";
@@ -216,6 +216,8 @@ function diario() {
         </div></div>
     </fieldset>
     ${camposPBAC(reg?.pbac)}
+    <div class="linha"><div><label for="analgesicos">Comprimidos para dor hoje <span class="nota">(cólica, cabeça; opcional)</span></label>
+      <input id="analgesicos" name="analgesicos" type="number" min="0" max="20" inputmode="numeric" value="${reg?.analgesicos || ""}"></div></div>
     ${ia}
     ${campos}
     <button type="submit">Salvar o dia</button>
@@ -336,6 +338,7 @@ function relatorio() {
   ${av.avisos.map((a) => `<p class="aviso">${esc(a)}</p>`).join("")}
   ${grade(regs)}
   ${blocoRegularidade(av.ciclos, p)}
+  ${blocoRemedio(av.ciclos)}
   ${blocoTratamento(regs, p)}
   <h2>Hipóteses para conversar</h2>
   <p class="nota">Não é diagnóstico. São quadros que combinam com o que você registrou, seguindo regras publicadas com fonte.</p>
@@ -344,6 +347,14 @@ function relatorio() {
   <pre id="resumo">${esc(resumoTexto(av, p, regs))}</pre>
   <button type="button" data-acao="imprimir">Imprimir ou salvar em PDF</button>
   <button type="button" class="secundario" data-acao="copiar">Copiar texto</button>`;
+}
+
+/** Quanto remédio para dor cada ciclo pediu. */
+function blocoRemedio(ciclos: Parameters<typeof resumoAnalgesicos>[0]) {
+  const r = resumoAnalgesicos(ciclos);
+  if (!r) return "";
+  return `<section aria-labelledby="t-remedio"><h2 id="t-remedio">Remédio para dor</h2>
+    <p>${esc(fraseAnalgesicos(r))}</p></section>`;
 }
 
 /** Antes e depois do tratamento: o que a própria pessoa anotou, para ver com o médico se está funcionando. */
@@ -545,7 +556,14 @@ app.addEventListener("submit", (e) => {
     const sintomas: Record<string, number> = {};
     for (const [k, v] of d.entries()) if (k.startsWith("s-") && Number(v) > 0) sintomas[k.slice(2)] = Number(v);
     const pbac = lerPBAC(d);
-    db.salvarRegistro({ data: String(d.get("data")), fluxo: Number(d.get("fluxo") ?? 0), sintomas, ...(pbac ? { pbac } : {}) });
+    const analgesicos = Math.min(20, Math.max(0, Math.round(Number(d.get("analgesicos")) || 0)));
+    db.salvarRegistro({
+      data: String(d.get("data")),
+      fluxo: Number(d.get("fluxo") ?? 0),
+      sintomas,
+      ...(pbac ? { pbac } : {}),
+      ...(analgesicos ? { analgesicos } : {}),
+    });
     const salvo = app.querySelector("#salvo")!;
     salvo.textContent = "Dia salvo.";
     const ontem = somarDias(String(d.get("data")), -1);

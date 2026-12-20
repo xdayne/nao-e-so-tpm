@@ -2,7 +2,7 @@
 import { sintomaPorId } from "./catalogo.ts";
 import type { Avaliacao, Perfil } from "./avaliar.ts";
 import { compararTratamento, linhasTratamento } from "./tratamento.ts";
-import { avaliarRegularidade, LIMITE_PBAC, type Registro } from "./ciclos.ts";
+import { avaliarRegularidade, fraseAnalgesicos, LIMITE_PBAC, resumoAnalgesicos, type Registro } from "./ciclos.ts";
 
 export interface LinhaSintoma {
   id: string;
@@ -55,6 +55,8 @@ export function resumoTexto(av: Avaliacao, perfil: Perfil, registros: Registro[]
     );
   }
 
+  const remedio = resumoAnalgesicos(av.ciclos);
+  if (remedio) l.push(`Remédio para dor: ${fraseAnalgesicos(remedio)}`);
   const trat = perfil.tratamento ? compararTratamento(registros, perfil.tratamento.inicio) : null;
   if (trat) l.push("", ...linhasTratamento(trat, perfil.tratamento!.nome));
 

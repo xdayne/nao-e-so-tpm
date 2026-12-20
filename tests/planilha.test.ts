@@ -14,7 +14,7 @@ it("uma linha por dia em ordem, coluna por sintoma do diário, PBAC somado", () 
   const linhas = csv.trim().split("\r\n");
   expect(linhas).toHaveLength(3);
   const cab = linhas[0].split(";");
-  expect(cab).toHaveLength(3 + SINTOMAS.filter((s) => s.tipo === "diario").length);
+  expect(cab).toHaveLength(4 + SINTOMAS.filter((s) => s.tipo === "diario").length);
   const l1 = linhas[1].split(";");
   expect(l1.slice(0, 3)).toEqual(["2026-12-01", "Intenso", "45"]);
   expect(l1[cab.findIndex((c) => c.startsWith("Cólica menstrual"))]).toBe("3");

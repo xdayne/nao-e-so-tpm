@@ -11,6 +11,7 @@ export interface Registro {
   fluxo: number; // 0 nada, 1 escape, 2 leve, 3 moderado, 4 intenso
   sintomas: Record<string, number>; // 0 a 3
   pbac?: ContagemPBAC; // opcional: contagem de absorventes do dia
+  analgesicos?: number; // opcional: comprimidos para dor tomados no dia
 }
 
 /**
@@ -43,6 +44,8 @@ export interface Ciclo {
   diasDeMenstruacao: number;
   diasIntensos: number;
   pbac: number | null; // soma da escala PBAC na menstruação, se houve contagem
+  diasComAnalgesico: number; // dias do ciclo em que tomou remédio para dor
+  comprimidos: number; // total de comprimidos para dor no ciclo
 }
 
 const DIA = 86_400_000;
@@ -88,6 +91,8 @@ export function encontrarCiclos(registros: Registro[]): Ciclo[] {
       diasDeMenstruacao,
       diasIntensos: doCiclo.filter((x) => x.fluxo >= 4).length,
       pbac: contados.length ? contados.reduce((t, x) => t + pontosPBAC(x.pbac!), 0) : null,
+      diasComAnalgesico: doCiclo.filter((x) => (x.analgesicos ?? 0) > 0).length,
+      comprimidos: doCiclo.reduce((t, x) => t + (x.analgesicos ?? 0), 0),
     };
   });
 }
@@ -216,4 +221,43 @@ export function avaliarRegularidade(ciclos: Ciclo[], idade: number): Regularidad
   if (!regular) achados.push(`Ciclos irregulares: variam ${variacao} dias entre o mais curto e o mais longo (até ${limiteVariacao} é o esperado na sua idade).`);
   if (menstruacaoLonga) achados.push(`${menstruacaoLonga} menstruação(ões) com mais de 8 dias de sangramento.`);
   return { ciclosUsados: completos.length, mediana, variacao, limiteVariacao, frequencia, regular, menstruacaoLonga, achados };
+}
+
+/**
+ * Remédio para dor por ciclo. Cólica que pede remédio vários dias todo ciclo, ou que não passa com ele,
+ * é um dos sinais que a diretriz de endometriose da ESHRE (2022) manda investigar.
+ */
+export interface ResumoAnalgesicos {
+  ciclosComRegistro: number; // ciclos completos com algum comprimido anotado
+  ciclosCompletos: number;
+  mediaDias: number; // média de dias com remédio por ciclo completo
+  mediaComprimidos: number;
+  vale_conversar: boolean;
+}
+
+export const DIAS_REMEDIO_ALERTA = 3;
+
+export function resumoAnalgesicos(ciclos: Ciclo[]): ResumoAnalgesicos | null {
+  const completos = ciclos.filter((c) => c.duracao !== null);
+  const com = completos.filter((c) => c.comprimidos > 0);
+  if (!com.length) return null;
+  const media = (f: (c: Ciclo) => number) => Math.round((completos.reduce((t, c) => t + f(c), 0) / completos.length) * 10) / 10;
+  const mediaDias = media((c) => c.diasComAnalgesico);
+  return {
+    ciclosComRegistro: com.length,
+    ciclosCompletos: completos.length,
+    mediaDias,
+    mediaComprimidos: media((c) => c.comprimidos),
+    vale_conversar: completos.length >= 2 && com.length === completos.length && mediaDias >= DIAS_REMEDIO_ALERTA,
+  };
+}
+
+/** Frase para o resumo e para o texto da consulta. */
+export function fraseAnalgesicos(r: ResumoAnalgesicos): string {
+  const v = (n: number) => String(n).replace(".", ",");
+  return (
+    `Tomou remédio para dor em ${r.ciclosComRegistro} de ${r.ciclosCompletos} ciclo(s), ` +
+    `em média ${v(r.mediaDias)} dia(s) e ${v(r.mediaComprimidos)} comprimido(s) por ciclo.` +
+    (r.vale_conversar ? " Precisar de remédio vários dias em todo ciclo vale conversar na consulta (ESHRE, 2022)." : "")
+  );
 }

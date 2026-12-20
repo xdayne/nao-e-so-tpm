@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import { avaliarRegularidade, type Ciclo } from "../src/motor/ciclos.ts";
 
-const ciclo = (duracao: number | null, dias = 5): Ciclo => ({ inicio: "2026-01-01", duracao, diasDeMenstruacao: dias, diasIntensos: 0, pbac: null });
+const ciclo = (duracao: number | null, dias = 5): Ciclo => ({ inicio: "2026-01-01", duracao, diasDeMenstruacao: dias, diasIntensos: 0, pbac: null, diasComAnalgesico: 0, comprimidos: 0 });
 
 it("precisa de 3 ciclos completos", () => {
   expect(avaliarRegularidade([ciclo(28), ciclo(29), ciclo(null)], 30)).toBeNull();
