@@ -6,6 +6,7 @@ import { resumoTexto, sintomasRegistrados } from "../motor/relatorio.ts";
 import { diarioEmCsv } from "../motor/planilha.ts";
 import { diarioEmFhir } from "../motor/fhir.ts";
 import { lembreteDiarioIcs, previsaoIcs } from "../motor/lembrete.ts";
+import { perguntasProprias, perguntasSugeridas } from "../motor/perguntas.ts";
 import { compararTratamento, type Comparacao } from "../motor/tratamento.ts";
 import { LEGENDA_FLUXO, LEGENDA_SINTOMA, linhasFolha } from "../motor/folha.ts";
 import * as db from "./armazenamento.ts";
@@ -343,6 +344,15 @@ function relatorio() {
   <h2>Hipóteses para conversar</h2>
   <p class="nota">Não é diagnóstico. São quadros que combinam com o que você registrou, seguindo regras publicadas com fonte.</p>
   ${hip}
+  <section aria-labelledby="t-perg"><h2 id="t-perg">Perguntas para a consulta</h2>
+    <ul>${perguntasSugeridas(av).map((q) => `<li>${esc(q)}</li>`).join("")}</ul>
+    <form id="form-perguntas">
+      <label for="perguntas">Suas perguntas, uma por linha</label>
+      <textarea id="perguntas" name="perguntas" rows="4">${esc((p.perguntas ?? []).join("\n"))}</textarea>
+      <button type="submit" class="secundario">Guardar perguntas</button>
+    </form>
+    <p class="nota">Elas entram no texto abaixo, antes das sugeridas.</p>
+  </section>
   <h2>Texto para levar</h2>
   <pre id="resumo">${esc(resumoTexto(av, p, regs))}</pre>
   <button type="button" data-acao="imprimir">Imprimir ou salvar em PDF</button>
@@ -530,6 +540,11 @@ app.addEventListener("submit", (e) => {
     aviso("Cifrando...");
     db.ativarSenha(String(d.get("pin"))).then(rota, (erro: Error) => aviso(erro.message));
   }
+  if (f.id === "form-perguntas") {
+    const perguntas = perguntasProprias(String(d.get("perguntas") ?? ""));
+    db.salvarPerfil({ ...db.lerPerfil()!, perguntas: perguntas.length ? perguntas : undefined });
+    rota();
+  }
   if (f.id === "form-tratamento") {
     const p = db.lerPerfil()!;
     const inicio = String(d.get("inicio") ?? "");
@@ -549,6 +564,7 @@ app.addEventListener("submit", (e) => {
       sintomasPerfil: d.getAll("perfil") as string[],
       alarmes: d.getAll("alarme") as string[],
       tratamento: db.lerPerfil()?.tratamento,
+      perguntas: db.lerPerfil()?.perguntas,
     });
     rota();
   }

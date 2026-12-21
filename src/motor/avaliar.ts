@@ -26,6 +26,7 @@ export interface Perfil {
   sintomasPerfil?: string[]; // ids de sintomas do tipo "perfil"
   alarmes?: string[]; // ids de alarmes respondidos com sim
   tratamento?: { inicio: string; nome?: string }; // para comparar antes e depois
+  perguntas?: string[]; // perguntas da própria pessoa para a consulta
 }
 
 export type Nivel = "vale_conversar" | "fique_de_olho";

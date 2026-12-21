@@ -1,6 +1,7 @@
 // Resumo em texto para levar à consulta (também usado na versão impressa).
 import { sintomaPorId } from "./catalogo.ts";
 import type { Avaliacao, Perfil } from "./avaliar.ts";
+import { perguntasSugeridas } from "./perguntas.ts";
 import { compararTratamento, linhasTratamento } from "./tratamento.ts";
 import { avaliarRegularidade, fraseAnalgesicos, LIMITE_PBAC, resumoAnalgesicos, type Registro } from "./ciclos.ts";
 
@@ -82,6 +83,9 @@ export function resumoTexto(av: Avaliacao, perfil: Perfil, registros: Registro[]
     l.push(`  Próximo passo: ${q.proximos_passos[0]}`);
     l.push(`  Fonte: ${q.fontes[0].titulo}`);
   }
+  const perguntas = [...(perfil.perguntas ?? []), ...perguntasSugeridas(av)];
+  l.push("", "PERGUNTAS PARA A CONSULTA");
+  for (const q of [...new Set(perguntas)]) l.push(`- ${q}`);
   for (const a of av.avisos) l.push("", `Obs.: ${a}`);
   l.push(
     "",

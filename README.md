@@ -106,6 +106,13 @@ na pontuação das hipóteses.
 
 Com menos de 2 ciclos completos, hipóteses que dependem do padrão aparecem como **preliminares**.
 
+## Perguntas para a consulta
+
+O resumo sugere perguntas a partir das hipóteses ("Essa cólica pode ser endometriose? Vale fazer ultrassom com preparo
+intestinal?"), tiradas dos próximos passos de cada quadro do catálogo, e guarda as perguntas que a própria pessoa
+escrever, uma por linha. Todas entram no texto para a consulta, com as dela primeiro. A consulta é curta e a pessoa
+costuma sair lembrando do que esqueceu de perguntar (`src/motor/perguntas.ts`).
+
 ## Remédio para dor por ciclo
 
 No diário, um campo opcional anota quantos comprimidos para dor a pessoa tomou no dia. O resumo mostra em quantos
