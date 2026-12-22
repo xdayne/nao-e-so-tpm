@@ -95,3 +95,4 @@ details.pbac { background:#fff; border:1px solid var(--linha); border-radius:10p
 .tabela-tratamento th, .tabela-tratamento td { border-bottom:1px solid #d9d2de; padding:6px 4px; text-align:left; }
 .tabela-tratamento tr.melhorou td:last-child { color:#1d6b3a; font-weight:600; }
 .tabela-tratamento tr.piorou td:last-child { color:#9b1c31; font-weight:600; }
+.rastreio.atrasado { color: #8c1d18; } .rastreio.em_dia { color: #1d6b3a; }

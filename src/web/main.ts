@@ -7,6 +7,7 @@ import { diarioEmCsv } from "../motor/planilha.ts";
 import { diarioEmFhir } from "../motor/fhir.ts";
 import { lembreteDiarioIcs, previsaoIcs } from "../motor/lembrete.ts";
 import { perguntasProprias, perguntasSugeridas } from "../motor/perguntas.ts";
+import { rastreio, type TipoPreventivo } from "../motor/rastreio.ts";
 import { compararTratamento, type Comparacao } from "../motor/tratamento.ts";
 import { LEGENDA_FLUXO, LEGENDA_SINTOMA, linhasFolha } from "../motor/folha.ts";
 import * as db from "./armazenamento.ts";
@@ -339,6 +340,7 @@ function relatorio() {
   ${av.avisos.map((a) => `<p class="aviso">${esc(a)}</p>`).join("")}
   ${grade(regs)}
   ${blocoRegularidade(av.ciclos, p)}
+  ${blocoRastreio(p)}
   ${blocoRemedio(av.ciclos)}
   ${blocoTratamento(regs, p)}
   <h2>Hipóteses para conversar</h2>
@@ -357,6 +359,26 @@ function relatorio() {
   <pre id="resumo">${esc(resumoTexto(av, p, regs))}</pre>
   <button type="button" data-acao="imprimir">Imprimir ou salvar em PDF</button>
   <button type="button" class="secundario" data-acao="copiar">Copiar texto</button>`;
+}
+
+/** Preventivo e mamografia: quando é o próximo, pelas diretrizes do INCA. */
+function blocoRastreio(p: Perfil) {
+  const r = p.rastreio ?? {};
+  const itens = rastreio(p.idade, r, hoje());
+  return `<section aria-labelledby="t-rastreio"><h2 id="t-rastreio">Preventivo e mamografia</h2>
+    <ul>${itens.map((i) => `<li class="rastreio ${i.situacao}"><strong>${esc(i.exame)}:</strong> ${esc(i.texto)}</li>`).join("")}</ul>
+    <details ${p.rastreio ? "" : "open"}><summary>Quando foram os últimos</summary>
+    <form id="form-rastreio">
+      <div><label for="ult-prev">Último preventivo</label><input id="ult-prev" name="ultimoPreventivo" type="date" max="${hoje()}" value="${r.ultimoPreventivo ?? ""}"></div>
+      <fieldset><legend>Tipo do preventivo</legend>
+        <label><input type="radio" name="tipoPreventivo" value="papanicolau" ${r.tipoPreventivo !== "dna_hpv" ? "checked" : ""}> Papanicolau (lâmina)</label>
+        <label><input type="radio" name="tipoPreventivo" value="dna_hpv" ${r.tipoPreventivo === "dna_hpv" ? "checked" : ""}> Teste de DNA-HPV</label></fieldset>
+      <div><label for="prev-normais">Quantos papanicolau normais seguidos</label><input id="prev-normais" name="preventivosNormais" type="number" min="0" max="20" inputmode="numeric" value="${r.preventivosNormais ?? ""}"></div>
+      <div><label for="ult-mamo">Última mamografia</label><input id="ult-mamo" name="ultimaMamografia" type="date" max="${hoje()}" value="${r.ultimaMamografia ?? ""}"></div>
+      <button type="submit" class="secundario">Guardar</button>
+    </form></details>
+    <p class="nota">Para quem não tem sintoma. Caroço na mama ou sangramento fora de hora não esperam a data: procure a UBS.
+    Diretrizes do INCA para o colo do útero (2025) e do Ministério da Saúde para a mama (2025).</p></section>`;
 }
 
 /** Quanto remédio para dor cada ciclo pediu. */
@@ -540,6 +562,20 @@ app.addEventListener("submit", (e) => {
     aviso("Cifrando...");
     db.ativarSenha(String(d.get("pin"))).then(rota, (erro: Error) => aviso(erro.message));
   }
+  if (f.id === "form-rastreio") {
+    const txt = (k: string) => String(d.get(k) ?? "") || undefined;
+    const normais = d.get("preventivosNormais");
+    db.salvarPerfil({
+      ...db.lerPerfil()!,
+      rastreio: {
+        ultimoPreventivo: txt("ultimoPreventivo"),
+        tipoPreventivo: (txt("tipoPreventivo") as TipoPreventivo) ?? "papanicolau",
+        preventivosNormais: normais ? Math.max(0, Math.round(Number(normais))) : undefined,
+        ultimaMamografia: txt("ultimaMamografia"),
+      },
+    });
+    rota();
+  }
   if (f.id === "form-perguntas") {
     const perguntas = perguntasProprias(String(d.get("perguntas") ?? ""));
     db.salvarPerfil({ ...db.lerPerfil()!, perguntas: perguntas.length ? perguntas : undefined });
@@ -565,6 +601,7 @@ app.addEventListener("submit", (e) => {
       alarmes: d.getAll("alarme") as string[],
       tratamento: db.lerPerfil()?.tratamento,
       perguntas: db.lerPerfil()?.perguntas,
+      rastreio: db.lerPerfil()?.rastreio,
     });
     rota();
   }

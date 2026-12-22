@@ -2,6 +2,7 @@
 import { sintomaPorId } from "./catalogo.ts";
 import type { Avaliacao, Perfil } from "./avaliar.ts";
 import { perguntasSugeridas } from "./perguntas.ts";
+import { rastreio } from "./rastreio.ts";
 import { compararTratamento, linhasTratamento } from "./tratamento.ts";
 import { avaliarRegularidade, fraseAnalgesicos, LIMITE_PBAC, resumoAnalgesicos, type Registro } from "./ciclos.ts";
 
@@ -33,7 +34,7 @@ export function sintomasRegistrados(registros: Registro[], perfil: Perfil): Linh
 
 const NIVEL = { vale_conversar: "Vale conversar na consulta", fique_de_olho: "Fique de olho" };
 
-export function resumoTexto(av: Avaliacao, perfil: Perfil, registros: Registro[]): string {
+export function resumoTexto(av: Avaliacao, perfil: Perfil, registros: Registro[], hoje = new Date().toISOString().slice(0, 10)): string {
   const l: string[] = ["NÃO É SÓ TPM: RESUMO PARA A CONSULTA", ""];
   l.push(`Idade: ${perfil.idade} anos. Dias registrados: ${registros.length}. Ciclos identificados: ${av.ciclos.length}.`);
   const duracoes = av.ciclos.map((c) => c.duracao).filter((d) => d !== null);
@@ -82,6 +83,10 @@ export function resumoTexto(av: Avaliacao, perfil: Perfil, registros: Registro[]
     l.push(`  Sinais: ${h.sinais.map((s) => sintomaPorId.get(s.sintoma)?.nome).join(", ")}.`);
     l.push(`  Próximo passo: ${q.proximos_passos[0]}`);
     l.push(`  Fonte: ${q.fontes[0].titulo}`);
+  }
+  if (perfil.rastreio) {
+    l.push("", "EXAMES DE ROTINA (INCA/Ministério da Saúde)");
+    for (const i of rastreio(perfil.idade, perfil.rastreio, hoje)) l.push(`- ${i.exame}: ${i.texto}`);
   }
   const perguntas = [...(perfil.perguntas ?? []), ...perguntasSugeridas(av)];
   l.push("", "PERGUNTAS PARA A CONSULTA");

@@ -106,6 +106,15 @@ na pontuação das hipóteses.
 
 Com menos de 2 ciclos completos, hipóteses que dependem do padrão aparecem como **preliminares**.
 
+## Preventivo e mamografia
+
+No resumo, a pessoa anota quando fez o último preventivo (papanicolau ou teste de DNA-HPV) e a última mamografia, e
+o app diz se está em dia, atrasado ou quando é o próximo. Segue as Diretrizes do INCA para o colo do útero (2025): DNA-HPV
+dos 25 aos 64 anos a cada 5 anos, ou papanicolau anual nas 2 primeiras vezes e depois a cada 3 anos. Para a mama, segue
+o Ministério da Saúde (2025): a cada 2 anos dos 50 aos 74, e dos 40 aos 49 a pedido, depois de conversar com o
+profissional. Isso também entra no texto da consulta. Muita gente não sabe a faixa de idade nem o intervalo
+(`src/motor/rastreio.ts`).
+
 ## Perguntas para a consulta
 
 O resumo sugere perguntas a partir das hipóteses ("Essa cólica pode ser endometriose? Vale fazer ultrassom com preparo
