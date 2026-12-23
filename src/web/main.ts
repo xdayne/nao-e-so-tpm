@@ -234,7 +234,8 @@ function diario() {
     <button type="button" class="secundario" data-acao="lembrete">Baixar lembrete (.ics)</button>
   </details>
   <details><summary>Seus dados</summary>
-    <p>Ficam só neste aparelho. Faça uma cópia para não perder.</p>
+    <p>Ficam só neste aparelho, sem cookies e sem cadastro. Faça uma cópia para não perder.</p>
+    <p class="nota">Os arquivos baixados saem sem a senha do diário: guarde em lugar seguro.</p>
     <button type="button" class="secundario" data-acao="exportar">Baixar cópia</button>
     <button type="button" class="secundario" data-acao="planilha">Baixar planilha (Excel)</button>
     <button type="button" class="secundario" data-acao="fhir">Baixar para prontuário (FHIR)</button>
@@ -259,7 +260,7 @@ function painelSenha() {
     <p>Para quem divide o celular. O diário fica cifrado e só abre com a senha.
     <strong>Se esquecer a senha, não tem como recuperar</strong>: baixe uma cópia antes.</p>
     <form id="form-senha-nova" class="linha">
-      <div><label for="pin-novo">Senha (4 a 8 números)</label>
+      <div><label for="pin-novo">Senha (4 a 8 números; 6 ou mais protege melhor)</label>
         <input id="pin-novo" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password" required></div>
       <div><label for="pin-confirma">Repita a senha</label>
         <input id="pin-confirma" name="confirma" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password" required></div>
