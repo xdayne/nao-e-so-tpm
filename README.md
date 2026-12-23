@@ -12,9 +12,9 @@ regra aponta a diretriz de onde veio.
 
 **Não é diagnóstico.** O app organiza o que a pessoa sente para encurtar o caminho até o cuidado.
 
-| Início | Atlas | Resumo para a consulta |
+| Início | Atlas | Diário de 1 minuto |
 |---|---|---|
-| ![Início](docs/inicio.png) | ![Atlas](docs/atlas.png) | ![Resumo](docs/resumo.png) |
+| ![Início](docs/inicio.png) | ![Atlas](docs/atlas.png) | ![Diário](docs/diario.png) |
 
 ## O problema
 
