@@ -28,24 +28,29 @@ function fonteHtml(f: { titulo: string; url: string | null }) {
 }
 
 function ouvir() {
-  return `<button type="button" class="secundario ouvir" data-acao="ouvir">🔊 Ouvir esta página</button>`;
+  return `<button type="button" class="secundario ouvir" data-acao="ouvir"><svg class="i" aria-hidden="true"><use href="#i-som"/></svg> Ouvir esta página</button>`;
 }
 
 // ---------- páginas ----------
 
+function porta(href: string, icone: string, titulo: string, texto: string, extra = "") {
+  return `<a class="porta ${icone} ${extra}" href="${href}"><span class="icone"><svg class="i" aria-hidden="true"><use href="#i-${icone}"/></svg></span><span class="texto"><strong>${titulo}</strong><span>${texto}</span></span><svg class="i seta" aria-hidden="true"><use href="#i-seta"/></svg></a>`;
+}
+
 function inicio() {
   return `
   <section class="capa">
+    <p class="selo"><svg class="i" aria-hidden="true"><use href="#i-cadeado"/></svg> Sem cadastro. Seus dados ficam no seu celular.</p>
     <h1>Não é só TPM</h1>
     <p class="lead">Cólica que não passa, humor que vira do avesso, cansaço que não melhora.
     Muita coisa que chamam de "TPM" tem outro nome, e tem tratamento.</p>
     ${ouvir()}
   </section>
   <div class="portas">
-    <a class="porta" href="#/atlas"><strong>Aprender</strong><span>Atlas aberto: o que cada sintoma pode indicar, em linguagem simples, com as fontes.</span></a>
-    <a class="porta" href="#/diario"><strong>Registrar</strong><span>Diário de 1 minuto por dia. Fica só no seu celular.</span></a>
-    <a class="porta" href="#/relatorio"><strong>Levar à consulta</strong><span>Resumo dos seus ciclos com hipóteses para conversar e códigos que a UBS usa.</span></a>
-    <a class="porta alerta" href="#/alarmes"><strong>Quando procurar ajuda já</strong><span>Sinais que não podem esperar.</span></a>
+    ${porta("#/atlas", "atlas", "Aprender", "Atlas aberto: o que cada sintoma pode indicar, em linguagem simples, com as fontes.")}
+    ${porta("#/diario", "diario", "Registrar", "Diário de 1 minuto por dia. Fica só no seu celular.")}
+    ${porta("#/relatorio", "resumo", "Levar à consulta", "Resumo dos seus ciclos com hipóteses para conversar e códigos que a UBS usa.")}
+    ${porta("#/alarmes", "ajuda", "Quando procurar ajuda já", "Sinais que não podem esperar.", "alerta")}
   </div>
   <p class="nota">Sem celular? <a href="#/folha">Imprima o diário em papel</a>.</p>
   <p class="nota">Este app não dá diagnóstico. Ele organiza o que você sente para encurtar o caminho até o cuidado.</p>`;
