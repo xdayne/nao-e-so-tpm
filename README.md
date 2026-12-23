@@ -115,6 +115,15 @@ o Ministério da Saúde (2025): a cada 2 anos dos 50 aos 74, e dos 40 aos 49 a p
 profissional. Isso também entra no texto da consulta. Muita gente não sabe a faixa de idade nem o intervalo
 (`src/motor/rastreio.ts`).
 
+## Dor de cabeça e menstruação
+
+`src/motor/cefaleia.ts` procura dor de cabeça moderada ou forte na janela que a Classificação Internacional das
+Cefaleias (ICHD-3, apêndice A1.1) usa para enxaqueca menstrual: do 2º dia antes ao 3º dia da menstruação, em pelo
+menos 2 de 3 ciclos. Se a dor só aparece ali, o resumo mostra o padrão da enxaqueca menstrual; se aparece também
+em outros dias, o da enxaqueca relacionada à menstruação. Precisa de 3 ciclos com a janela toda anotada. A frase
+lembra que dor com aura e pílula com estrogênio é assunto para contar ao médico logo. Essa dor costuma ser chamada
+de "TPM", e tem tratamento próprio.
+
 ## Perguntas para a consulta
 
 O resumo sugere perguntas a partir das hipóteses ("Essa cólica pode ser endometriose? Vale fazer ultrassom com preparo

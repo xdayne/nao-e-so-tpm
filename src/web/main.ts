@@ -1,6 +1,7 @@
 import "./estilo.css";
 import { ALARMES, NOMES_GRUPO, QUADROS, SINTOMAS, quadroPorId, sintomaPorId, type Grupo } from "../motor/catalogo.ts";
 import { avaliar, type Perfil, type RelatoCiclo } from "../motor/avaliar.ts";
+import { cefaleiaMenstrual, fraseCefaleia } from "../motor/cefaleia.ts";
 import { avaliarRegularidade, encontrarCiclos, fraseAnalgesicos, resumoAnalgesicos, LIMITE_PBAC, pontosPBAC, preverProxima, somarDias, type ContagemPBAC, type Registro } from "../motor/ciclos.ts";
 import { resumoTexto, sintomasRegistrados } from "../motor/relatorio.ts";
 import { diarioEmCsv } from "../motor/planilha.ts";
@@ -348,6 +349,7 @@ function relatorio() {
   ${blocoRegularidade(av.ciclos, p)}
   ${blocoRastreio(p)}
   ${blocoRemedio(av.ciclos)}
+  ${blocoCefaleia(regs)}
   ${blocoTratamento(regs, p)}
   <h2>Hipóteses para conversar</h2>
   <p class="nota">Não é diagnóstico. São quadros que combinam com o que você registrou, seguindo regras publicadas com fonte.</p>
@@ -393,6 +395,15 @@ function blocoRemedio(ciclos: Parameters<typeof resumoAnalgesicos>[0]) {
   if (!r) return "";
   return `<section aria-labelledby="t-remedio"><h2 id="t-remedio">Remédio para dor</h2>
     <p>${esc(fraseAnalgesicos(r))}</p></section>`;
+}
+
+/** Dor de cabeça que segue a menstruação (ICHD-3). */
+function blocoCefaleia(regs: Registro[]) {
+  const frase = fraseCefaleia(cefaleiaMenstrual(regs));
+  if (!frase) return "";
+  return `<section aria-labelledby="t-cabeca"><h2 id="t-cabeca">Dor de cabeça e menstruação</h2>
+    <p>${esc(frase)}</p>
+    <p class="nota">Critério do apêndice A1.1 da Classificação Internacional das Cefaleias (ICHD-3, 2018). Não é diagnóstico.</p></section>`;
 }
 
 /** Antes e depois do tratamento: o que a própria pessoa anotou, para ver com o médico se está funcionando. */

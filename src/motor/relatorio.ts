@@ -4,6 +4,7 @@ import type { Avaliacao, Perfil } from "./avaliar.ts";
 import { perguntasSugeridas } from "./perguntas.ts";
 import { rastreio } from "./rastreio.ts";
 import { compararTratamento, linhasTratamento } from "./tratamento.ts";
+import { cefaleiaMenstrual, fraseCefaleia } from "./cefaleia.ts";
 import { avaliarRegularidade, fraseAnalgesicos, LIMITE_PBAC, resumoAnalgesicos, type Registro } from "./ciclos.ts";
 
 export interface LinhaSintoma {
@@ -59,6 +60,8 @@ export function resumoTexto(av: Avaliacao, perfil: Perfil, registros: Registro[]
 
   const remedio = resumoAnalgesicos(av.ciclos);
   if (remedio) l.push(`Remédio para dor: ${fraseAnalgesicos(remedio)}`);
+  const cabeca = fraseCefaleia(cefaleiaMenstrual(registros));
+  if (cabeca) l.push(`Dor de cabeça: ${cabeca}`);
   const trat = perfil.tratamento ? compararTratamento(registros, perfil.tratamento.inicio) : null;
   if (trat) l.push("", ...linhasTratamento(trat, perfil.tratamento!.nome));
 
