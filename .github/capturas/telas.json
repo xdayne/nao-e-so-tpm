@@ -1,0 +1,10 @@
+[
+  { "nome": "1-inicio", "url": "" },
+  { "nome": "2-inicio-topo", "url": "", "inteira": false },
+  { "nome": "3-atlas", "url": "#/atlas" },
+  { "nome": "4-quadro", "url": "#/atlas/quadro/tdpm" },
+  { "nome": "5-diario", "url": "#/diario" },
+  { "nome": "6-resumo", "url": "#/relatorio" },
+  { "nome": "7-alarmes", "url": "#/alarmes", "inteira": false },
+  { "nome": "8-diario-topo", "url": "#/diario", "inteira": false }
+]

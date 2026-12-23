@@ -2,27 +2,42 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Atlas aberto e diário de sintomas para reconhecer quadros que se confundem com TPM. Gratuito, sem cadastro, com fontes.">
-  <meta name="theme-color" content="#5b2a86">
+  <meta name="theme-color" content="#6b2a7e">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <title>Não é só TPM</title>
 </head>
 <body>
+  <!-- Ícones desenhados para o app: traço único, cantos redondos, grade de 24. Nada vem de fora. -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-casa" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="i-atlas" viewBox="0 0 24 24"><path d="M4 5.5C6.5 4 9.5 4 12 5.5 14.5 4 17.5 4 20 5.5V19c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0Z"/><path d="M12 5.5V19"/></symbol>
+    <symbol id="i-diario" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 13.2c-1-1.2-3-.6-3 .9 0 1.6 3 3.4 3 3.4s3-1.8 3-3.4c0-1.5-2-2.1-3-.9Z"/></symbol>
+    <symbol id="i-resumo" viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6Z"/><path d="M14 3v5h5"/><path d="M9 17v-3M12 17v-5M15 17v-2"/></symbol>
+    <symbol id="i-ajuda" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.6C19.5 16.4 12 21 12 21Z"/><path d="M12 11v3.2M10.4 12.6h3.2"/></symbol>
+    <symbol id="i-som" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5Z"/><path d="M16.5 9a4.2 4.2 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-impressora" viewBox="0 0 24 24"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8.5" rx="2"/><path d="M7 14h10v6.5H7Z"/></symbol>
+    <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+    <symbol id="i-ciclo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="4.5" r="2" fill="currentColor"/><path d="M12 12V8.5M12 12l2.6 1.6"/></symbol>
+  </svg>
   <a class="pular" href="#app">Pular para o conteúdo</a>
-  <header>
-    <a class="marca" href="#/">Não é só TPM</a>
+  <header class="topo">
+    <a class="marca" href="#/"><img src="icone.svg" alt="" width="36" height="36"><span>Não é só TPM</span></a>
     <nav aria-label="Principal">
-      <a href="#/atlas">Atlas</a>
-      <a href="#/diario">Diário</a>
-      <a href="#/relatorio">Resumo</a>
-      <a href="#/alarmes">Ajuda já</a>
+      <a href="#/"><svg class="i"><use href="#i-casa"/></svg><span>Início</span></a>
+      <a href="#/atlas"><svg class="i"><use href="#i-atlas"/></svg><span>Atlas</span></a>
+      <a href="#/diario"><svg class="i"><use href="#i-diario"/></svg><span>Diário</span></a>
+      <a href="#/relatorio"><svg class="i"><use href="#i-resumo"/></svg><span>Resumo</span></a>
+      <a href="#/alarmes" class="nav-ajuda"><svg class="i"><use href="#i-ajuda"/></svg><span>Ajuda já</span></a>
     </nav>
   </header>
   <main id="app"></main>
-  <footer>
-    <p>Projeto aberto e gratuito. Informação educativa, não substitui consulta. Seus dados ficam só no seu aparelho.
-    Em emergência: SAMU 192. Apoio emocional: CVV 188.</p>
+  <footer class="rodape">
+    <p>Projeto aberto e gratuito. Informação educativa, não substitui consulta. Seus dados ficam só no seu aparelho.</p>
+    <p class="rodape-fones"><span>Emergência: <a href="tel:192">SAMU 192</a></span> <span>Apoio emocional: <a href="tel:188">CVV 188</a></span></p>
   </footer>
   <script type="module" src="/src/web/main.ts"></script>
 </body>

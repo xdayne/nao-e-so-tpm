@@ -1,5 +1,5 @@
 // Funciona sem internet depois da primeira visita: guarda os arquivos do próprio site.
-const CACHE = "nest-v1";
+const CACHE = "nest-v2";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", (e) => {
