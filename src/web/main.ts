@@ -2,6 +2,7 @@ import "./estilo.css";
 import { ALARMES, NOMES_GRUPO, QUADROS, SINTOMAS, quadroPorId, sintomaPorId, type Grupo } from "../motor/catalogo.ts";
 import { avaliar, type Perfil, type RelatoCiclo } from "../motor/avaliar.ts";
 import { cefaleiaMenstrual, fraseCefaleia } from "../motor/cefaleia.ts";
+import { fraseDestaque, maisPioramAntes } from "../motor/destaques.ts";
 import { avaliarRegularidade, encontrarCiclos, fraseAnalgesicos, resumoAnalgesicos, LIMITE_PBAC, pontosPBAC, preverProxima, somarDias, type ContagemPBAC, type Registro } from "../motor/ciclos.ts";
 import { resumoTexto, sintomasRegistrados } from "../motor/relatorio.ts";
 import { diarioEmCsv } from "../motor/planilha.ts";
@@ -346,6 +347,7 @@ function relatorio() {
   ${alarmesHtml}
   ${av.avisos.map((a) => `<p class="aviso">${esc(a)}</p>`).join("")}
   ${grade(regs)}
+  ${blocoPiora(regs)}
   ${blocoRegularidade(av.ciclos, p)}
   ${blocoRastreio(p)}
   ${blocoRemedio(av.ciclos)}
@@ -395,6 +397,15 @@ function blocoRemedio(ciclos: Parameters<typeof resumoAnalgesicos>[0]) {
   if (!r) return "";
   return `<section aria-labelledby="t-remedio"><h2 id="t-remedio">Remédio para dor</h2>
     <p>${esc(fraseAnalgesicos(r))}</p></section>`;
+}
+
+/** Os 3 sintomas que mais mudam entre a semana antes e a semana depois da menstruação. */
+function blocoPiora(regs: Registro[]) {
+  const d = maisPioramAntes(regs);
+  if (!d.length) return "";
+  return `<section aria-labelledby="t-piora"><h2 id="t-piora">O que mais piora antes da menstruação</h2>
+    <ol>${d.map((x) => `<li>${esc(fraseDestaque(x))}</li>`).join("")}</ol>
+    <p class="nota">Média de 0 (nada) a 3 (forte) na semana antes e na semana depois, em pelo menos 2 ciclos.</p></section>`;
 }
 
 /** Dor de cabeça que segue a menstruação (ICHD-3). */

@@ -115,6 +115,13 @@ o Ministério da Saúde (2025): a cada 2 anos dos 50 aos 74, e dos 40 aos 49 a p
 profissional. Isso também entra no texto da consulta. Muita gente não sabe a faixa de idade nem o intervalo
 (`src/motor/rastreio.ts`).
 
+## O que mais piora antes da menstruação
+
+`src/motor/destaques.ts` compara a semana antes com a semana depois da menstruação, a mesma comparação que o diário
+do DSM-5 usa para o TDPM, e mostra os 3 sintomas que mais pioram antes, com a média de 0 a 3 de cada semana. Entra
+quem foi avaliado em pelo menos 2 ciclos, tem pelo menos sintoma leve antes e piora meio ponto ou mais. Na consulta
+curta, é a primeira coisa a mostrar.
+
 ## Dor de cabeça e menstruação
 
 `src/motor/cefaleia.ts` procura dor de cabeça moderada ou forte na janela que a Classificação Internacional das

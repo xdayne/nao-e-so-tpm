@@ -5,6 +5,7 @@ import { perguntasSugeridas } from "./perguntas.ts";
 import { rastreio } from "./rastreio.ts";
 import { compararTratamento, linhasTratamento } from "./tratamento.ts";
 import { cefaleiaMenstrual, fraseCefaleia } from "./cefaleia.ts";
+import { fraseDestaque, maisPioramAntes } from "./destaques.ts";
 import { avaliarRegularidade, fraseAnalgesicos, LIMITE_PBAC, resumoAnalgesicos, type Registro } from "./ciclos.ts";
 
 export interface LinhaSintoma {
@@ -58,6 +59,8 @@ export function resumoTexto(av: Avaliacao, perfil: Perfil, registros: Registro[]
     );
   }
 
+  const piora = maisPioramAntes(registros);
+  if (piora.length) l.push(`O que mais piora antes da menstruação: ${piora.map(fraseDestaque).join(" ")}`);
   const remedio = resumoAnalgesicos(av.ciclos);
   if (remedio) l.push(`Remédio para dor: ${fraseAnalgesicos(remedio)}`);
   const cabeca = fraseCefaleia(cefaleiaMenstrual(registros));
