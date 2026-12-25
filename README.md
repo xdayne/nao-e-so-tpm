@@ -115,6 +115,12 @@ o Ministério da Saúde (2025): a cada 2 anos dos 50 aos 74, e dos 40 aos 49 a p
 profissional. Isso também entra no texto da consulta. Muita gente não sabe a faixa de idade nem o intervalo
 (`src/motor/rastreio.ts`).
 
+## Qualidade do diário
+
+`src/motor/cobertura.ts` diz quanto confiar no resultado: quantos dos últimos 90 dias foram anotados e quantas
+semanas antes e depois da menstruação têm pelo menos 4 dias anotados, o mínimo que as comparações usam. Entra no
+topo do resumo para a consulta e, quando falta dado, lembra de anotar a semana antes da menstruação mesmo sem sintoma.
+
 ## O que mais piora antes da menstruação
 
 `src/motor/destaques.ts` compara a semana antes com a semana depois da menstruação, a mesma comparação que o diário

@@ -6,6 +6,7 @@ import { rastreio } from "./rastreio.ts";
 import { compararTratamento, linhasTratamento } from "./tratamento.ts";
 import { cefaleiaMenstrual, fraseCefaleia } from "./cefaleia.ts";
 import { fraseDestaque, maisPioramAntes } from "./destaques.ts";
+import { cobertura, fraseCobertura } from "./cobertura.ts";
 import { avaliarRegularidade, fraseAnalgesicos, LIMITE_PBAC, resumoAnalgesicos, type Registro } from "./ciclos.ts";
 
 export interface LinhaSintoma {
@@ -41,6 +42,7 @@ export function resumoTexto(av: Avaliacao, perfil: Perfil, registros: Registro[]
   l.push(`Idade: ${perfil.idade} anos. Dias registrados: ${registros.length}. Ciclos identificados: ${av.ciclos.length}.`);
   const duracoes = av.ciclos.map((c) => c.duracao).filter((d) => d !== null);
   if (duracoes.length) l.push(`Duração dos ciclos (dias): ${duracoes.join(", ")}.`);
+  if (registros.length) l.push(`Qualidade do diário: ${fraseCobertura(cobertura(registros, hoje))}`);
   const reg = perfil.usaHormonio ? null : avaliarRegularidade(av.ciclos, perfil.idade);
   if (reg) {
     l.push(

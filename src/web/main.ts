@@ -3,6 +3,7 @@ import { ALARMES, NOMES_GRUPO, QUADROS, SINTOMAS, quadroPorId, sintomaPorId, typ
 import { avaliar, type Perfil, type RelatoCiclo } from "../motor/avaliar.ts";
 import { cefaleiaMenstrual, fraseCefaleia } from "../motor/cefaleia.ts";
 import { fraseDestaque, maisPioramAntes } from "../motor/destaques.ts";
+import { cobertura, fraseCobertura } from "../motor/cobertura.ts";
 import { avaliarRegularidade, encontrarCiclos, fraseAnalgesicos, resumoAnalgesicos, LIMITE_PBAC, pontosPBAC, preverProxima, somarDias, type ContagemPBAC, type Registro } from "../motor/ciclos.ts";
 import { resumoTexto, sintomasRegistrados } from "../motor/relatorio.ts";
 import { diarioEmCsv } from "../motor/planilha.ts";
@@ -347,6 +348,7 @@ function relatorio() {
   ${alarmesHtml}
   ${av.avisos.map((a) => `<p class="aviso">${esc(a)}</p>`).join("")}
   ${grade(regs)}
+  ${regs.length ? `<p class="nota" id="cobertura"><strong>Qualidade do diário:</strong> ${esc(fraseCobertura(cobertura(regs, hoje())))}</p>` : ""}
   ${blocoPiora(regs)}
   ${blocoRegularidade(av.ciclos, p)}
   ${blocoRastreio(p)}
