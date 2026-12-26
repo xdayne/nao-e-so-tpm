@@ -4,6 +4,7 @@ import { avaliar, type Perfil, type RelatoCiclo } from "../motor/avaliar.ts";
 import { cefaleiaMenstrual, fraseCefaleia } from "../motor/cefaleia.ts";
 import { fraseDestaque, maisPioramAntes } from "../motor/destaques.ts";
 import { cobertura, fraseCobertura } from "../motor/cobertura.ts";
+import { fraseInterferencia, interferencia } from "../motor/interferencia.ts";
 import { avaliarRegularidade, encontrarCiclos, fraseAnalgesicos, resumoAnalgesicos, LIMITE_PBAC, pontosPBAC, preverProxima, somarDias, type ContagemPBAC, type Registro } from "../motor/ciclos.ts";
 import { resumoTexto, sintomasRegistrados } from "../motor/relatorio.ts";
 import { diarioEmCsv } from "../motor/planilha.ts";
@@ -228,6 +229,7 @@ function diario() {
     ${camposPBAC(reg?.pbac)}
     <div class="linha"><div><label for="analgesicos">Comprimidos para dor hoje <span class="nota">(cólica, cabeça; opcional)</span></label>
       <input id="analgesicos" name="analgesicos" type="number" min="0" max="20" inputmode="numeric" value="${reg?.analgesicos || ""}"></div></div>
+    <label class="caixa"><input type="checkbox" name="atrapalhou" ${reg?.atrapalhou ? "checked" : ""}> Hoje os sintomas me fizeram faltar, parar ou deixar de fazer algo (trabalho, estudo, casa, família)</label>
     ${ia}
     ${campos}
     <button type="submit">Salvar o dia</button>
@@ -350,6 +352,7 @@ function relatorio() {
   ${grade(regs)}
   ${regs.length ? `<p class="nota" id="cobertura"><strong>Qualidade do diário:</strong> ${esc(fraseCobertura(cobertura(regs, hoje())))}</p>` : ""}
   ${blocoPiora(regs)}
+  ${blocoImpacto(regs)}
   ${blocoRegularidade(av.ciclos, p)}
   ${blocoRastreio(p)}
   ${blocoRemedio(av.ciclos)}
@@ -399,6 +402,15 @@ function blocoRemedio(ciclos: Parameters<typeof resumoAnalgesicos>[0]) {
   if (!r) return "";
   return `<section aria-labelledby="t-remedio"><h2 id="t-remedio">Remédio para dor</h2>
     <p>${esc(fraseAnalgesicos(r))}</p></section>`;
+}
+
+/** Dias em que os sintomas atrapalharam a vida (critério de prejuízo do DSM-5). */
+function blocoImpacto(regs: Registro[]) {
+  const i = interferencia(regs);
+  const frase = i && fraseInterferencia(i);
+  if (!frase) return "";
+  return `<section aria-labelledby="t-impacto"><h2 id="t-impacto">Quanto os sintomas atrapalham</h2><p>${esc(frase)}</p>
+    <p class="nota">Conte isso na consulta: prejuízo no dia a dia é parte do critério do TDPM (DSM-5) e motivo para investigar dor forte.</p></section>`;
 }
 
 /** Os 3 sintomas que mais mudam entre a semana antes e a semana depois da menstruação. */
@@ -646,6 +658,7 @@ app.addEventListener("submit", (e) => {
       sintomas,
       ...(pbac ? { pbac } : {}),
       ...(analgesicos ? { analgesicos } : {}),
+      ...(d.get("atrapalhou") ? { atrapalhou: true } : {}),
     });
     const salvo = app.querySelector("#salvo")!;
     salvo.textContent = "Dia salvo.";

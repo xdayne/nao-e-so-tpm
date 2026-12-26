@@ -115,6 +115,13 @@ o Ministério da Saúde (2025): a cada 2 anos dos 50 aos 74, e dos 40 aos 49 a p
 profissional. Isso também entra no texto da consulta. Muita gente não sabe a faixa de idade nem o intervalo
 (`src/motor/rastreio.ts`).
 
+## Quanto os sintomas atrapalham
+
+No diário, uma caixa marca o dia em que os sintomas fizeram a pessoa faltar, parar ou deixar de fazer algo (trabalho,
+estudo, casa, família). `src/motor/interferencia.ts` conta esses dias nos últimos 3 ciclos e diz quantos caíram na
+semana antes da menstruação e nos primeiros dias dela. O DSM-5 só fala em TDPM quando há prejuízo claro, e faltar
+por causa da dor é um dos sinais que pedem investigar endometriose. Entra no resumo para a consulta.
+
 ## Qualidade do diário
 
 `src/motor/cobertura.ts` diz quanto confiar no resultado: quantos dos últimos 90 dias foram anotados e quantas

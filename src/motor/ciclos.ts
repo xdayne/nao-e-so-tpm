@@ -12,6 +12,7 @@ export interface Registro {
   sintomas: Record<string, number>; // 0 a 3
   pbac?: ContagemPBAC; // opcional: contagem de absorventes do dia
   analgesicos?: number; // opcional: comprimidos para dor tomados no dia
+  atrapalhou?: boolean; // opcional: os sintomas atrapalharam trabalho, estudo, casa ou convivência
 }
 
 /**
