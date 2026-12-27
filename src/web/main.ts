@@ -3,6 +3,7 @@ import { ALARMES, NOMES_GRUPO, QUADROS, SINTOMAS, quadroPorId, sintomaPorId, typ
 import { avaliar, type Perfil, type RelatoCiclo } from "../motor/avaliar.ts";
 import { cefaleiaMenstrual, fraseCefaleia } from "../motor/cefaleia.ts";
 import { fraseDestaque, maisPioramAntes } from "../motor/destaques.ts";
+import { cicloMedio, deslocamentos, rotuloDia } from "../motor/ciclomedio.ts";
 import { cobertura, fraseCobertura } from "../motor/cobertura.ts";
 import { fraseInterferencia, interferencia } from "../motor/interferencia.ts";
 import { avaliarRegularidade, encontrarCiclos, fraseAnalgesicos, resumoAnalgesicos, LIMITE_PBAC, pontosPBAC, preverProxima, somarDias, type ContagemPBAC, type Registro } from "../motor/ciclos.ts";
@@ -352,6 +353,7 @@ function relatorio() {
   ${grade(regs)}
   ${regs.length ? `<p class="nota" id="cobertura"><strong>Qualidade do diário:</strong> ${esc(fraseCobertura(cobertura(regs, hoje())))}</p>` : ""}
   ${blocoPiora(regs)}
+  ${blocoCicloMedio(regs)}
   ${blocoImpacto(regs)}
   ${blocoRegularidade(av.ciclos, p)}
   ${blocoRastreio(p)}
@@ -420,6 +422,22 @@ function blocoPiora(regs: Registro[]) {
   return `<section aria-labelledby="t-piora"><h2 id="t-piora">O que mais piora antes da menstruação</h2>
     <ol>${d.map((x) => `<li>${esc(fraseDestaque(x))}</li>`).join("")}</ol>
     <p class="nota">Média de 0 (nada) a 3 (forte) na semana antes e na semana depois, em pelo menos 2 ciclos.</p></section>`;
+}
+
+/** O ciclo médio dos sintomas que mais pioram: alinhado pelo 1º dia da menstruação. */
+function blocoCicloMedio(regs: Registro[]) {
+  const linhas = maisPioramAntes(regs).map((d) => ({ nome: d.nome, l: cicloMedio(regs, d.id) }));
+  if (!linhas.length) return "";
+  const dias = deslocamentos();
+  const celula = (m: number | null) =>
+    m === null ? `<td class="n-vazio">–</td>` : `<td class="n${Math.round(m)}">${String(m).replace(".", ",")}</td>`;
+  return `<section aria-labelledby="t-ciclo-medio"><h2 id="t-ciclo-medio">O ciclo médio</h2>
+    <p>Cada coluna é um dia contado a partir do 1º dia da menstruação, com a média de todos os ciclos anotados. Assim a semana antes cai sempre no mesmo lugar, mesmo quando os ciclos têm tamanhos diferentes.</p>
+    <div class="rolar" role="region" aria-label="Tabela do ciclo médio (arraste para os lados)" tabindex="0"><table class="tabela-ciclo">
+      <caption>De 0 (nada) a 3 (forte). Traço: menos de 2 ciclos anotados naquele dia.</caption>
+      <thead><tr><th scope="col">Sintoma</th>${dias.map((d) => `<th scope="col">${rotuloDia(d)}</th>`).join("")}</tr></thead>
+      <tbody>${linhas.map(({ nome, l }) => `<tr><th scope="row">${esc(nome)}</th>${l.medias.map(celula).join("")}</tr>`).join("")}</tbody>
+    </table></div></section>`;
 }
 
 /** Dor de cabeça que segue a menstruação (ICHD-3). */

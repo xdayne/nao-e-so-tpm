@@ -135,6 +135,13 @@ do DSM-5 usa para o TDPM, e mostra os 3 sintomas que mais pioram antes, com a m�
 quem foi avaliado em pelo menos 2 ciclos, tem pelo menos sintoma leve antes e piora meio ponto ou mais. Na consulta
 curta, é a primeira coisa a mostrar.
 
+## O ciclo médio
+
+O resumo mostra uma tabela com os sintomas que mais pioram, dia a dia, de 7 dias antes a 7 dias depois do 1º dia da
+menstruação, com a média de todos os ciclos anotados. É a média por evento da eletrofisiologia: alinhar os ciclos
+pelo mesmo ponto faz o padrão aparecer, mesmo quando um ciclo tem 26 dias e o outro 32. Um dia só ganha média com
+registro em pelo menos 2 ciclos (`src/motor/ciclomedio.ts`).
+
 ## Dor de cabeça e menstruação
 
 `src/motor/cefaleia.ts` procura dor de cabeça moderada ou forte na janela que a Classificação Internacional das
