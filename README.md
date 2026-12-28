@@ -135,6 +135,15 @@ do DSM-5 usa para o TDPM, e mostra os 3 sintomas que mais pioram antes, com a m�
 quem foi avaliado em pelo menos 2 ciclos, tem pelo menos sintoma leve antes e piora meio ponto ou mais. Na consulta
 curta, é a primeira coisa a mostrar.
 
+## Em 30 segundos
+
+O resumo começa com até 3 frases para falar logo no começo da consulta, que no SUS costuma ser curta: o sinal de
+alarme, se houver; o que vale conversar; e o sintoma que mais piora antes da menstruação ou quanto os sintomas
+atrapalham. Só junta o que o resumo completo já diz (`src/motor/trinta.ts`).
+
+No diário, um botão logo depois da menstruação salva o dia sem sintomas com um toque. Dia sem sintoma é o dado que
+mais falta: é com ele que a semana antes da menstruação é comparada.
+
 ## O ciclo médio
 
 O resumo mostra uma tabela com os sintomas que mais pioram, dia a dia, de 7 dias antes a 7 dias depois do 1º dia da

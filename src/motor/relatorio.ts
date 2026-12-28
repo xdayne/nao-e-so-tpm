@@ -8,6 +8,7 @@ import { cefaleiaMenstrual, fraseCefaleia } from "./cefaleia.ts";
 import { fraseDestaque, maisPioramAntes } from "./destaques.ts";
 import { cobertura, fraseCobertura } from "./cobertura.ts";
 import { fraseInterferencia, interferencia } from "./interferencia.ts";
+import { emTrintaSegundos } from "./trinta.ts";
 import { avaliarRegularidade, fraseAnalgesicos, LIMITE_PBAC, resumoAnalgesicos, type Registro } from "./ciclos.ts";
 
 export interface LinhaSintoma {
@@ -40,6 +41,7 @@ const NIVEL = { vale_conversar: "Vale conversar na consulta", fique_de_olho: "Fi
 
 export function resumoTexto(av: Avaliacao, perfil: Perfil, registros: Registro[], hoje = new Date().toISOString().slice(0, 10)): string {
   const l: string[] = ["NÃO É SÓ TPM: RESUMO PARA A CONSULTA", ""];
+  l.push("EM 30 SEGUNDOS", ...emTrintaSegundos(av, perfil, registros).map((f) => `- ${f}`), "");
   l.push(`Idade: ${perfil.idade} anos. Dias registrados: ${registros.length}. Ciclos identificados: ${av.ciclos.length}.`);
   const duracoes = av.ciclos.map((c) => c.duracao).filter((d) => d !== null);
   if (duracoes.length) l.push(`Duração dos ciclos (dias): ${duracoes.join(", ")}.`);

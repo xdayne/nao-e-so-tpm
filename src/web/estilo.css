@@ -183,6 +183,9 @@ details summary { cursor: pointer; font-weight: 700; min-height: 32px; color: va
 .rastreio.atrasado { color: var(--alerta-tinta); } .rastreio.em_dia { color: var(--cuidado-tinta); }
 .cabecalho-folha { display: none; }
 .rolar { overflow-x: auto; max-width: 100%; }
+.trinta { background: var(--consulta-suave); border-left: 6px solid var(--consulta); border-radius: var(--raio-p); padding: 12px 16px; margin: 12px 0; }
+.trinta h2 { margin-top: 0; }
+.rapido { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
 .tabela-ciclo { border-collapse: collapse; font-size: .85rem; margin: 8px 0; }
 .tabela-ciclo caption { text-align: left; color: var(--tinta-2); margin-bottom: 4px; }
 .tabela-ciclo th, .tabela-ciclo td { border: 1px solid var(--linha); padding: 6px 5px; text-align: center; min-width: 2.4em; }

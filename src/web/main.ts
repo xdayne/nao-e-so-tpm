@@ -4,6 +4,7 @@ import { avaliar, type Perfil, type RelatoCiclo } from "../motor/avaliar.ts";
 import { cefaleiaMenstrual, fraseCefaleia } from "../motor/cefaleia.ts";
 import { fraseDestaque, maisPioramAntes } from "../motor/destaques.ts";
 import { cicloMedio, deslocamentos, rotuloDia } from "../motor/ciclomedio.ts";
+import { emTrintaSegundos } from "../motor/trinta.ts";
 import { cobertura, fraseCobertura } from "../motor/cobertura.ts";
 import { fraseInterferencia, interferencia } from "../motor/interferencia.ts";
 import { avaliarRegularidade, encontrarCiclos, fraseAnalgesicos, resumoAnalgesicos, LIMITE_PBAC, pontosPBAC, preverProxima, somarDias, type ContagemPBAC, type Registro } from "../motor/ciclos.ts";
@@ -227,6 +228,8 @@ function diario() {
         ${ESCALA.map((t, i) => `<label><input type="radio" name="s-sangramento_entre" value="${i}" ${(reg?.sintomas.sangramento_entre ?? 0) === i ? "checked" : ""}><span>${t}</span></label>`).join("")}
         </div></div>
     </fieldset>
+    <p class="rapido"><button type="submit" class="secundario">Sem sintomas hoje: salvar</button>
+      <span class="nota">Dia sem sintoma também conta: é com ele que o resumo compara a semana antes da menstruação.</span></p>
     ${camposPBAC(reg?.pbac)}
     <div class="linha"><div><label for="analgesicos">Comprimidos para dor hoje <span class="nota">(cólica, cabeça; opcional)</span></label>
       <input id="analgesicos" name="analgesicos" type="number" min="0" max="20" inputmode="numeric" value="${reg?.analgesicos || ""}"></div></div>
@@ -348,6 +351,9 @@ function relatorio() {
   return `
   <h1>Resumo para a consulta</h1>
   ${ouvir()}
+  <section class="trinta" aria-labelledby="t-trinta"><h2 id="t-trinta">Em 30 segundos</h2>
+    <p class="nota">Para falar logo no começo da consulta.</p>
+    <ul>${emTrintaSegundos(av, p, regs).map((f) => `<li>${esc(f)}</li>`).join("")}</ul></section>
   ${alarmesHtml}
   ${av.avisos.map((a) => `<p class="aviso">${esc(a)}</p>`).join("")}
   ${grade(regs)}
