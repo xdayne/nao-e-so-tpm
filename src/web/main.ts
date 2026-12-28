@@ -5,6 +5,7 @@ import { cefaleiaMenstrual, fraseCefaleia } from "../motor/cefaleia.ts";
 import { fraseDestaque, maisPioramAntes } from "../motor/destaques.ts";
 import { cicloMedio, deslocamentos, rotuloDia } from "../motor/ciclomedio.ts";
 import { emTrintaSegundos } from "../motor/trinta.ts";
+import { colicaResistente, fraseColica } from "../motor/colica.ts";
 import { cobertura, fraseCobertura } from "../motor/cobertura.ts";
 import { fraseInterferencia, interferencia } from "../motor/interferencia.ts";
 import { avaliarRegularidade, encontrarCiclos, fraseAnalgesicos, resumoAnalgesicos, LIMITE_PBAC, pontosPBAC, preverProxima, somarDias, type ContagemPBAC, type Registro } from "../motor/ciclos.ts";
@@ -216,6 +217,7 @@ function diario() {
   <h1>Diário</h1>
   ${avisoPrevisao(p)}
   ${formPerfil(p)}
+  <p id="perfil-ok" role="status" class="previsao" hidden></p>
   <form id="form-dia">
     <div class="linha"><div><label for="data">Dia</label>
       <input id="data" name="data" type="date" value="${data}" max="${hoje()}"></div></div>
@@ -363,7 +365,7 @@ function relatorio() {
   ${blocoImpacto(regs)}
   ${blocoRegularidade(av.ciclos, p)}
   ${blocoRastreio(p)}
-  ${blocoRemedio(av.ciclos)}
+  ${blocoRemedio(av.ciclos, regs)}
   ${blocoCefaleia(regs)}
   ${blocoTratamento(regs, p)}
   <h2>Hipóteses para conversar</h2>
@@ -405,11 +407,12 @@ function blocoRastreio(p: Perfil) {
 }
 
 /** Quanto remédio para dor cada ciclo pediu. */
-function blocoRemedio(ciclos: Parameters<typeof resumoAnalgesicos>[0]) {
+function blocoRemedio(ciclos: Parameters<typeof resumoAnalgesicos>[0], regs: Registro[]) {
   const r = resumoAnalgesicos(ciclos);
   if (!r) return "";
+  const colica = fraseColica(colicaResistente(regs));
   return `<section aria-labelledby="t-remedio"><h2 id="t-remedio">Remédio para dor</h2>
-    <p>${esc(fraseAnalgesicos(r))}</p></section>`;
+    <p>${esc(fraseAnalgesicos(r))}</p>${colica ? `<p class="aviso">${esc(colica)}</p>` : ""}</section>`;
 }
 
 /** Dias em que os sintomas atrapalharam a vida (critério de prejuízo do DSM-5). */
@@ -669,7 +672,19 @@ app.addEventListener("submit", (e) => {
       perguntas: db.lerPerfil()?.perguntas,
       rastreio: db.lerPerfil()?.rastreio,
     });
-    rota();
+    const primeiraVez = !db.lerDiario().length;
+    Promise.resolve(rota()).then(() =>
+      setTimeout(() => {
+        const aviso = document.getElementById("perfil-ok");
+        if (!aviso) return;
+        aviso.hidden = false;
+        aviso.textContent = primeiraVez
+          ? "Pronto, \"Sobre você\" está guardado. Agora anote o dia de hoje: leva 1 minuto."
+          : "Pronto, \"Sobre você\" foi atualizado.";
+        aviso.scrollIntoView({ block: "start" });
+        document.getElementById("data")?.focus({ preventScroll: true });
+      }, 50),
+    );
   }
   if (f.id === "form-dia") {
     const sintomas: Record<string, number> = {};

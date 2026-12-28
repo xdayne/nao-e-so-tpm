@@ -135,6 +135,15 @@ do DSM-5 usa para o TDPM, e mostra os 3 sintomas que mais pioram antes, com a m�
 quem foi avaliado em pelo menos 2 ciclos, tem pelo menos sintoma leve antes e piora meio ponto ou mais. Na consulta
 curta, é a primeira coisa a mostrar.
 
+## Cólica que não passa com remédio
+
+Quando a cólica fica moderada ou forte mesmo nos dias em que a pessoa anotou comprimido para dor, em 2 dias ou mais de
+pelo menos 2 dos últimos 3 ciclos, o resumo avisa: dor menstrual que não melhora com analgésico comum é um dos sinais
+para investigar endometriose (ESHRE, 2022). Entra também no texto da consulta (`src/motor/colica.ts`).
+
+Ao salvar "Sobre você" pela primeira vez, o app confirma que guardou e leva direto ao diário do dia, em vez de só
+fechar o formulário em silêncio.
+
 ## Em 30 segundos
 
 O resumo começa com até 3 frases para falar logo no começo da consulta, que no SUS costuma ser curta: o sinal de

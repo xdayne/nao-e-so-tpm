@@ -9,6 +9,7 @@ import { fraseDestaque, maisPioramAntes } from "./destaques.ts";
 import { cobertura, fraseCobertura } from "./cobertura.ts";
 import { fraseInterferencia, interferencia } from "./interferencia.ts";
 import { emTrintaSegundos } from "./trinta.ts";
+import { colicaResistente, fraseColica } from "./colica.ts";
 import { avaliarRegularidade, fraseAnalgesicos, LIMITE_PBAC, resumoAnalgesicos, type Registro } from "./ciclos.ts";
 
 export interface LinhaSintoma {
@@ -71,6 +72,8 @@ export function resumoTexto(av: Avaliacao, perfil: Perfil, registros: Registro[]
   if (impacto) l.push(`Impacto na vida: ${impacto}`);
   const remedio = resumoAnalgesicos(av.ciclos);
   if (remedio) l.push(`Remédio para dor: ${fraseAnalgesicos(remedio)}`);
+  const colica = fraseColica(colicaResistente(registros));
+  if (colica) l.push(`Cólica: ${colica}`);
   const cabeca = fraseCefaleia(cefaleiaMenstrual(registros));
   if (cabeca) l.push(`Dor de cabeça: ${cabeca}`);
   const trat = perfil.tratamento ? compararTratamento(registros, perfil.tratamento.inicio) : null;
