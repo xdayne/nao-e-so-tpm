@@ -6,7 +6,8 @@ import { fraseDestaque, maisPioramAntes } from "../motor/destaques.ts";
 import { cicloMedio, deslocamentos, rotuloDia } from "../motor/ciclomedio.ts";
 import { emTrintaSegundos } from "../motor/trinta.ts";
 import { colicaResistente, fraseColica } from "../motor/colica.ts";
-import { cobertura, fraseCobertura } from "../motor/cobertura.ts";
+import { fraseTendencia, tendencia } from "../motor/tendencia.ts";
+import { cobertura, fraseCobertura, fraseSalvo } from "../motor/cobertura.ts";
 import { fraseInterferencia, interferencia } from "../motor/interferencia.ts";
 import { avaliarRegularidade, encontrarCiclos, fraseAnalgesicos, resumoAnalgesicos, LIMITE_PBAC, pontosPBAC, preverProxima, somarDias, type ContagemPBAC, type Registro } from "../motor/ciclos.ts";
 import { resumoTexto, sintomasRegistrados } from "../motor/relatorio.ts";
@@ -362,6 +363,7 @@ function relatorio() {
   ${regs.length ? `<p class="nota" id="cobertura"><strong>Qualidade do diário:</strong> ${esc(fraseCobertura(cobertura(regs, hoje())))}</p>` : ""}
   ${blocoPiora(regs)}
   ${blocoCicloMedio(regs)}
+  ${blocoTendencia(regs)}
   ${blocoImpacto(regs)}
   ${blocoRegularidade(av.ciclos, p)}
   ${blocoRastreio(p)}
@@ -413,6 +415,15 @@ function blocoRemedio(ciclos: Parameters<typeof resumoAnalgesicos>[0], regs: Reg
   const colica = fraseColica(colicaResistente(regs));
   return `<section aria-labelledby="t-remedio"><h2 id="t-remedio">Remédio para dor</h2>
     <p>${esc(fraseAnalgesicos(r))}</p>${colica ? `<p class="aviso">${esc(colica)}</p>` : ""}</section>`;
+}
+
+/** Os sintomas estão piorando ou melhorando ao longo dos meses. */
+function blocoTendencia(regs: Registro[]) {
+  const t = tendencia(regs);
+  const frase = fraseTendencia(t);
+  if (!t || !frase) return "";
+  return `<section aria-labelledby="t-tendencia"><h2 id="t-tendencia">Ao longo dos meses</h2>
+    <p${t.direcao === "piorando" ? ' class="aviso"' : ""}>${esc(frase)}</p></section>`;
 }
 
 /** Dias em que os sintomas atrapalharam a vida (critério de prejuízo do DSM-5). */
@@ -700,10 +711,11 @@ app.addEventListener("submit", (e) => {
       ...(d.get("atrapalhou") ? { atrapalhou: true } : {}),
     });
     const salvo = app.querySelector("#salvo")!;
-    salvo.textContent = "Dia salvo.";
+    const frase = fraseSalvo(db.lerDiario(), String(d.get("data")));
+    salvo.textContent = frase;
     const ontem = somarDias(String(d.get("data")), -1);
     if (!db.lerDiario().some((r) => r.data === ontem)) {
-      salvo.innerHTML = `Dia salvo. <a href="#/diario?data=${ontem}">Preencher o dia anterior</a>`;
+      salvo.innerHTML = `${esc(frase)} <a href="#/diario?data=${ontem}">Preencher o dia anterior</a>`;
     }
   }
 });

@@ -33,3 +33,11 @@ it("entra no resumo da consulta", () => {
   const hoje = regs[regs.length - 1].data;
   expect(resumoTexto(avaliar(regs, { idade: 30 }), { idade: 30 }, regs, hoje)).toContain("Qualidade do diário: 59 de 59 dias anotados (100%).");
 });
+
+it("confirma a data salva e conta a sequência", async () => {
+  const { diasSeguidos, fraseSalvo } = await import("../src/motor/cobertura.ts");
+  const r = [{ data: "2026-12-27" }, { data: "2026-12-28" }, { data: "2026-12-29" }, { data: "2026-12-25" }];
+  expect(diasSeguidos(r, "2026-12-29")).toBe(3);
+  expect(fraseSalvo(r, "2026-12-29")).toBe("Dia 29/12 salvo. São 3 dias seguidos anotados.");
+  expect(fraseSalvo(r, "2026-12-25")).toBe("Dia 25/12 salvo.");
+});

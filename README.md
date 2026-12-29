@@ -144,6 +144,16 @@ para investigar endometriose (ESHRE, 2022). Entra também no texto da consulta (
 Ao salvar "Sobre você" pela primeira vez, o app confirma que guardou e leva direto ao diário do dia, em vez de só
 fechar o formulário em silêncio.
 
+## Ao longo dos meses
+
+Compara a semana antes da menstruação dos 3 últimos ciclos com a dos 3 anteriores, pela nota do sintoma mais forte
+de cada dia (0 a 3). Diferença de meio ponto ou mais vira "piorando" ou "melhorando", no resumo e no texto para a
+consulta. Quem sente que "está pior este ano" passa a ter como mostrar. Precisa de 6 ciclos com pelo menos 4 dias
+anotados na semana antes.
+
+Ao salvar o dia, o diário confirma a data ("Dia 29/12 salvo.") e, a partir de 3 dias, mostra a sequência de dias
+anotados. Salvar na data errada era fácil de não perceber.
+
 ## Em 30 segundos
 
 O resumo começa com até 3 frases para falar logo no começo da consulta, que no SUS costuma ser curta: o sinal de

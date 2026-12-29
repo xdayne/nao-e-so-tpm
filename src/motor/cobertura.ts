@@ -48,3 +48,18 @@ export function fraseCobertura(c: Cobertura): string {
   }
   return partes.join(" ");
 }
+
+/** Quantos dias seguidos, terminando em `data`, têm anotação. Serve para confirmar o salvamento. */
+export function diasSeguidos(registros: { data: string }[], data: string): number {
+  const datas = new Set(registros.map((r) => r.data));
+  let n = 0;
+  for (let d = data; datas.has(d); d = new Date(Date.parse(d) - 86_400_000).toISOString().slice(0, 10)) n++;
+  return n;
+}
+
+/** "Dia 29/12 salvo." e, a partir de 3 dias seguidos, a sequência. */
+export function fraseSalvo(registros: { data: string }[], data: string): string {
+  const [, m, d] = data.split("-");
+  const n = diasSeguidos(registros, data);
+  return `Dia ${d}/${m} salvo.` + (n >= 3 ? ` São ${n} dias seguidos anotados.` : "");
+}
