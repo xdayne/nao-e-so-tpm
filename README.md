@@ -154,6 +154,16 @@ anotados na semana antes.
 Ao salvar o dia, o diário confirma a data ("Dia 29/12 salvo.") e, a partir de 3 dias, mostra a sequência de dias
 anotados. Salvar na data errada era fácil de não perceber.
 
+## Avisar quem mora com você
+
+Quando o diário já mostra o que piora antes da menstruação e há previsão da próxima, o aviso da previsão ganha um
+recado pronto: as datas da semana antes, o que costuma piorar nela (tirado do próprio diário) e o que ajuda. Conversar
+antes, num dia bom, costuma funcionar melhor do que explicar no meio da crise. O botão abre o WhatsApp com o texto, e
+a pessoa escolhe se manda e para quem.
+
+O campo de descrever com suas palavras (quando a IA está ligada) ganhou rótulo visível: antes, só o texto de exemplo
+dizia o que escrever, e ele some ao digitar.
+
 ## Em 30 segundos
 
 O resumo começa com até 3 frases para falar logo no começo da consulta, que no SUS costuma ser curta: o sinal de

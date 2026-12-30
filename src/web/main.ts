@@ -7,6 +7,7 @@ import { cicloMedio, deslocamentos, rotuloDia } from "../motor/ciclomedio.ts";
 import { emTrintaSegundos } from "../motor/trinta.ts";
 import { colicaResistente, fraseColica } from "../motor/colica.ts";
 import { fraseTendencia, tendencia } from "../motor/tendencia.ts";
+import { linkWhatsApp, recadoFamilia } from "../motor/recado.ts";
 import { cobertura, fraseCobertura, fraseSalvo } from "../motor/cobertura.ts";
 import { fraseInterferencia, interferencia } from "../motor/interferencia.ts";
 import { avaliarRegularidade, encontrarCiclos, fraseAnalgesicos, resumoAnalgesicos, LIMITE_PBAC, pontosPBAC, preverProxima, somarDias, type ContagemPBAC, type Registro } from "../motor/ciclos.ts";
@@ -210,6 +211,7 @@ function diario() {
   const ia = IA_URL
     ? `<fieldset><legend>Descrever com suas palavras (opcional, usa IA)</legend>
        <p class="nota">O texto vai para a IA só para sugerir os itens abaixo, sem seu nome, e não é guardado. Você confirma cada sugestão.</p>
+       <label for="texto-ia">O que você está sentindo</label>
        <textarea id="texto-ia" rows="3" maxlength="2000" placeholder="Ex.: cólica que desce pra perna e dói pra evacuar"></textarea>
        <button type="button" class="secundario" data-acao="ia">Sugerir itens</button>
        <div id="saida-ia" aria-live="polite"></div></fieldset>`
@@ -520,7 +522,17 @@ function avisoPrevisao(p: Perfil | null) {
     ${naSemana ? "<strong>Você está na semana antes dela:</strong> é a semana que mais ajuda a separar TPM de outros quadros. Tente anotar todos os dias." : `A semana antes, de ${ddmm(prev.semanaAntes[0])} a ${ddmm(prev.semanaAntes[1])}, é a que mais importa anotar.`}
     ${prev.irregular ? "Seus ciclos variam mais de 7 dias, então a data é incerta. Essa variação também é uma informação para a consulta." : ""}
     <span class="nota">Não serve para evitar gravidez.</span>
-    <button type="button" class="secundario" data-acao="previsao-agenda">Pôr na agenda do celular</button></p>`;
+    <button type="button" class="secundario" data-acao="previsao-agenda">Pôr na agenda do celular</button></p>
+    ${blocoRecado(prev)}`;
+}
+
+/** Recado opcional para quem mora junto, com a semana prevista e o que costuma piorar. */
+function blocoRecado(prev: ReturnType<typeof preverProxima>) {
+  const texto = recadoFamilia(prev, maisPioramAntes(db.lerDiario()));
+  if (!texto) return "";
+  return `<details class="recado"><summary>Avisar quem mora com você</summary>
+    <p>${esc(texto)}</p>
+    <p><a href="${esc(linkWhatsApp(texto))}" target="_blank" rel="noopener">Mandar pelo WhatsApp</a> <span class="nota">(você escolhe para quem; nada é enviado sozinho)</span></p></details>`;
 }
 
 /** Contagem opcional pela escala PBAC: mede o sangramento em vez de só "achar" que foi forte. */
