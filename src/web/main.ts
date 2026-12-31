@@ -35,7 +35,7 @@ const ESCALA = ["Nada", "Leve", "Moderado", "Forte"];
 const FLUXO = ["Nenhum", "Escape", "Leve", "Moderado", "Intenso"];
 
 function fonteHtml(f: { titulo: string; url: string | null }) {
-  return f.url ? `<a href="${esc(f.url)}" rel="noopener" target="_blank">${esc(f.titulo)}</a>` : esc(f.titulo);
+  return f.url ? `<a href="${esc(f.url)}" rel="noopener" target="_blank" title="Abre em nova aba">${esc(f.titulo)}</a>` : esc(f.titulo);
 }
 
 function ouvir() {
@@ -544,7 +544,7 @@ function blocoRecado(prev: ReturnType<typeof preverProxima>) {
   if (!texto) return "";
   return `<details class="recado"><summary>Avisar quem mora com você</summary>
     <p>${esc(texto)}</p>
-    <p><a href="${esc(linkWhatsApp(texto))}" target="_blank" rel="noopener">Mandar pelo WhatsApp</a> <span class="nota">(você escolhe para quem; nada é enviado sozinho)</span></p></details>`;
+    <p><a href="${esc(linkWhatsApp(texto))}" target="_blank" rel="noopener">Mandar pelo WhatsApp <span class="nota">(abre o WhatsApp)</span></a> <span class="nota">(você escolhe para quem; nada é enviado sozinho)</span></p></details>`;
 }
 
 /** Contagem opcional pela escala PBAC: mede o sangramento em vez de só "achar" que foi forte. */
