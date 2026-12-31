@@ -214,3 +214,8 @@ details summary { cursor: pointer; font-weight: 700; min-height: 32px; color: va
   .capa { background: none; color: #000; }
 }
 @media (prefers-reduced-motion: reduce) { .porta { transition: none; } }
+
+.indice { margin: 8px 0 16px; }
+.indice ul { margin: 8px 0 0; padding-left: 1.2em; }
+.indice li { margin: 6px 0; }
+@media print { .indice { display: none; } }

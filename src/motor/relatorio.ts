@@ -11,6 +11,7 @@ import { fraseInterferencia, interferencia } from "./interferencia.ts";
 import { emTrintaSegundos } from "./trinta.ts";
 import { colicaResistente, fraseColica } from "./colica.ts";
 import { fraseTendencia, tendencia } from "./tendencia.ts";
+import { fraseNovos, sintomasNovos } from "./novos.ts";
 import { avaliarRegularidade, fraseAnalgesicos, LIMITE_PBAC, resumoAnalgesicos, type Registro } from "./ciclos.ts";
 
 export interface LinhaSintoma {
@@ -70,6 +71,8 @@ export function resumoTexto(av: Avaliacao, perfil: Perfil, registros: Registro[]
   if (piora.length) l.push(`O que mais piora antes da menstruação: ${piora.map(fraseDestaque).join(" ")}`);
   const tend = fraseTendencia(tendencia(registros));
   if (tend) l.push(`Ao longo dos meses: ${tend}`);
+  const novos = fraseNovos(sintomasNovos(registros));
+  if (novos) l.push(`Sintoma novo: ${novos}`);
   const inter = interferencia(registros);
   const impacto = inter && fraseInterferencia(inter);
   if (impacto) l.push(`Impacto na vida: ${impacto}`);

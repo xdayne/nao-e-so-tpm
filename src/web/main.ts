@@ -7,6 +7,8 @@ import { cicloMedio, deslocamentos, rotuloDia } from "../motor/ciclomedio.ts";
 import { emTrintaSegundos } from "../motor/trinta.ts";
 import { colicaResistente, fraseColica } from "../motor/colica.ts";
 import { fraseTendencia, tendencia } from "../motor/tendencia.ts";
+import { fraseNovos, sintomasNovos } from "../motor/novos.ts";
+import { indice, navIndice } from "../motor/indice.ts";
 import { linkWhatsApp, recadoFamilia } from "../motor/recado.ts";
 import { cobertura, fraseCobertura, fraseSalvo } from "../motor/cobertura.ts";
 import { fraseInterferencia, interferencia } from "../motor/interferencia.ts";
@@ -353,10 +355,7 @@ function relatorio() {
         )
         .join("")
     : `<p>Nenhuma hipótese com os dados atuais. ${regs.length < 40 ? "Continue o diário: o ideal são 2 ou 3 ciclos." : ""}</p>`;
-  return `
-  <h1>Resumo para a consulta</h1>
-  ${ouvir()}
-  <section class="trinta" aria-labelledby="t-trinta"><h2 id="t-trinta">Em 30 segundos</h2>
+  const corpo = `<section class="trinta" aria-labelledby="t-trinta"><h2 id="t-trinta">Em 30 segundos</h2>
     <p class="nota">Para falar logo no começo da consulta.</p>
     <ul>${emTrintaSegundos(av, p, regs).map((f) => `<li>${esc(f)}</li>`).join("")}</ul></section>
   ${alarmesHtml}
@@ -365,6 +364,7 @@ function relatorio() {
   ${regs.length ? `<p class="nota" id="cobertura"><strong>Qualidade do diário:</strong> ${esc(fraseCobertura(cobertura(regs, hoje())))}</p>` : ""}
   ${blocoPiora(regs)}
   ${blocoCicloMedio(regs)}
+  ${blocoNovos(regs)}
   ${blocoTendencia(regs)}
   ${blocoImpacto(regs)}
   ${blocoRegularidade(av.ciclos, p)}
@@ -372,7 +372,7 @@ function relatorio() {
   ${blocoRemedio(av.ciclos, regs)}
   ${blocoCefaleia(regs)}
   ${blocoTratamento(regs, p)}
-  <h2>Hipóteses para conversar</h2>
+  <h2 id="t-hip">Hipóteses para conversar</h2>
   <p class="nota">Não é diagnóstico. São quadros que combinam com o que você registrou, seguindo regras publicadas com fonte.</p>
   ${hip}
   <section aria-labelledby="t-perg"><h2 id="t-perg">Perguntas para a consulta</h2>
@@ -384,10 +384,15 @@ function relatorio() {
     </form>
     <p class="nota">Elas entram no texto abaixo, antes das sugeridas.</p>
   </section>
-  <h2>Texto para levar</h2>
+  <h2 id="t-texto">Texto para levar</h2>
   <pre id="resumo">${esc(resumoTexto(av, p, regs))}</pre>
   <button type="button" data-acao="imprimir">Imprimir ou salvar em PDF</button>
   <button type="button" class="secundario" data-acao="copiar">Copiar texto</button>`;
+  return `
+  <h1>Resumo para a consulta</h1>
+  ${ouvir()}
+  ${navIndice(indice(corpo))}
+  ${corpo}`;
 }
 
 /** Preventivo e mamografia: quando é o próximo, pelas diretrizes do INCA. */
@@ -417,6 +422,13 @@ function blocoRemedio(ciclos: Parameters<typeof resumoAnalgesicos>[0], regs: Reg
   const colica = fraseColica(colicaResistente(regs));
   return `<section aria-labelledby="t-remedio"><h2 id="t-remedio">Remédio para dor</h2>
     <p>${esc(fraseAnalgesicos(r))}</p>${colica ? `<p class="aviso">${esc(colica)}</p>` : ""}</section>`;
+}
+
+/** Sintoma que nunca tinha aparecido e surgiu nos últimos dois ciclos. */
+function blocoNovos(regs: Registro[]) {
+  const frase = fraseNovos(sintomasNovos(regs));
+  if (!frase) return "";
+  return `<section aria-labelledby="t-novos"><h2 id="t-novos">Sintoma novo</h2><p class="aviso">${esc(frase)}</p></section>`;
 }
 
 /** Os sintomas estão piorando ou melhorando ao longo dos meses. */
@@ -745,6 +757,16 @@ app.addEventListener("change", async (e) => {
 });
 
 app.addEventListener("click", async (e) => {
+  const atalho = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[data-rolar]");
+  if (atalho) {
+    // o app usa o # para as telas: rola até a parte sem trocar de tela
+    e.preventDefault();
+    const alvo = document.getElementById(atalho.dataset.rolar!);
+    alvo?.setAttribute("tabindex", "-1");
+    alvo?.scrollIntoView({ behavior: "smooth", block: "start" });
+    alvo?.focus({ preventScroll: true });
+    return;
+  }
   const b = (e.target as HTMLElement).closest<HTMLElement>("[data-acao]");
   if (!b) return;
   const acao = b.dataset.acao;

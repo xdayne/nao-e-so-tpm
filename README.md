@@ -144,6 +144,15 @@ para investigar endometriose (ESHRE, 2022). Entra também no texto da consulta (
 Ao salvar "Sobre você" pela primeira vez, o app confirma que guardou e leva direto ao diário do dia, em vez de só
 fechar o formulário em silêncio.
 
+## Sintoma novo
+
+Quando um sintoma aparece moderado ou forte nos dois últimos ciclos e nunca tinha sido anotado antes (nem leve), o
+resumo e o texto para a consulta o destacam, com a data em que surgiu. Dor na relação ou sangramento fora de hora que
+aparecem do nada não são "a TPM de sempre". Precisa de pelo menos 2 ciclos anteriores para comparar.
+
+O resumo para a consulta, que já tem mais de 10 partes, ganhou no topo um índice que leva direto a cada uma, sem
+precisar rolar a tela toda no celular.
+
 ## Ao longo dos meses
 
 Compara a semana antes da menstruação dos 3 últimos ciclos com a dos 3 anteriores, pela nota do sintoma mais forte
