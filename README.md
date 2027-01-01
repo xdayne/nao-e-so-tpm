@@ -146,6 +146,15 @@ para investigar endometriose (ESHRE, 2022). Entra também no texto da consulta (
 Ao salvar "Sobre você" pela primeira vez, o app confirma que guardou e leva direto ao diário do dia, em vez de só
 fechar o formulário em silêncio.
 
+## Lembrete de cópia
+
+O diário fica só no aparelho, e isso tem um risco: limpar os dados do navegador, trocar de celular ou o Safari do
+iPhone apagar os dados de um site que ficou 7 dias sem ser aberto (regra do WebKit para sites fora da tela de
+início) leva meses de anotação junto. Depois de 14 dias anotados, o topo do diário avisa se a pessoa nunca baixou uma
+cópia ou se a última tem 30 dias ou mais, com o botão "Baixar cópia agora" ali mesmo. No iPhone, o aviso ensina a pôr
+o site na tela de início. Ao salvar um dia, o diário também pede ao navegador armazenamento persistente
+(`navigator.storage.persist`), para não ser apagado quando faltar espaço.
+
 ## Há quanto tempo
 
 "Desde quando?" é uma das primeiras perguntas da consulta, e a resposta costuma ser um chute. O resumo conta, para

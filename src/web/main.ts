@@ -9,6 +9,7 @@ import { colicaResistente, fraseColica } from "../motor/colica.ts";
 import { fraseTendencia, tendencia } from "../motor/tendencia.ts";
 import { fraseNovos, sintomasNovos } from "../motor/novos.ts";
 import { mesAno, sintomasPersistentes } from "../motor/desde.ts";
+import { CHAVE_COPIA, DICA_IPHONE, lembreteCopia } from "../motor/copia.ts";
 import { indice, navIndice } from "../motor/indice.ts";
 import { linkWhatsApp, recadoFamilia } from "../motor/recado.ts";
 import { cobertura, fraseCobertura, fraseSalvo } from "../motor/cobertura.ts";
@@ -221,6 +222,7 @@ function diario() {
     : "";
   return `
   <h1>Diário</h1>
+  ${avisoCopia()}
   ${avisoPrevisao(p)}
   ${formPerfil(p)}
   <p id="perfil-ok" role="status" class="previsao" hidden></p>
@@ -267,6 +269,21 @@ function diario() {
     <button type="button" class="perigo" data-acao="apagar">Apagar tudo</button>
   </details>
   ${painelSenha()}`;
+}
+
+/** Lembrete de cópia, com o botão ali mesmo para não mandar a pessoa procurar. */
+function avisoCopia() {
+  let ultima: string | null = null;
+  try {
+    ultima = localStorage.getItem(CHAVE_COPIA);
+  } catch {
+    /* navegador sem armazenamento */
+  }
+  const texto = lembreteCopia(ultima, db.lerDiario().length, hoje());
+  if (!texto) return "";
+  const iphone = /iPhone|iPad/.test(navigator.userAgent) ? `<p class="nota">${esc(DICA_IPHONE)}</p>` : "";
+  return `<div class="aviso" role="status"><p>${esc(texto)}</p>
+    <button type="button" class="secundario" data-acao="exportar">Baixar cópia agora</button>${iphone}</div>`;
 }
 
 // ---------- senha do diário ----------
@@ -747,6 +764,8 @@ app.addEventListener("submit", (e) => {
       ...(analgesicos ? { analgesicos } : {}),
       ...(d.get("atrapalhou") ? { atrapalhou: true } : {}),
     });
+    // Pede ao navegador para não apagar o diário quando faltar espaço (sem pergunta na maioria dos navegadores).
+    navigator.storage?.persist?.().catch(() => undefined);
     const salvo = app.querySelector("#salvo")!;
     const frase = fraseSalvo(db.lerDiario(), String(d.get("data")));
     salvo.textContent = frase;
@@ -833,6 +852,12 @@ app.addEventListener("click", async (e) => {
     a.click();
   }
   if (acao === "exportar") {
+    try {
+      localStorage.setItem(CHAVE_COPIA, hoje());
+    } catch {
+      /* segue sem lembrar */
+    }
+    document.querySelectorAll("[data-acao=exportar]").forEach((b) => b.closest(".aviso")?.remove());
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([db.exportar()], { type: "application/json" }));
     a.download = `nao-e-so-tpm-${hoje()}.json`;
