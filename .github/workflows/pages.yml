@@ -1,6 +1,7 @@
 name: Publicar no GitHub Pages
-# Manual enquanto o repositório for privado. Depois de torná-lo público, troque por "push: branches: [main]".
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -8,6 +9,7 @@ permissions:
   id-token: write
 jobs:
   publicar:
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
