@@ -144,6 +144,14 @@ para investigar endometriose (ESHRE, 2022). Entra também no texto da consulta (
 Ao salvar "Sobre você" pela primeira vez, o app confirma que guardou e leva direto ao diário do dia, em vez de só
 fechar o formulário em silêncio.
 
+## Há quanto tempo
+
+"Desde quando?" é uma das primeiras perguntas da consulta, e a resposta costuma ser um chute. O resumo conta, para
+cada sintoma, quantos ciclos seguidos ele chegou a moderado ou forte até o mais recente, e desde que mês. Só aparece
+a partir de 3 ciclos seguidos, o que separa um mês ruim de um padrão; o ciclo em andamento não zera a conta antes de
+o sintoma aparecer. A dor que "sempre foi assim" é um dos motivos de a endometriose levar anos para ser
+diagnosticada. Entra na tela e no texto para a consulta.
+
 ## Sintoma novo
 
 Quando um sintoma aparece moderado ou forte nos dois últimos ciclos e nunca tinha sido anotado antes (nem leve), o

@@ -8,6 +8,7 @@ import { emTrintaSegundos } from "../motor/trinta.ts";
 import { colicaResistente, fraseColica } from "../motor/colica.ts";
 import { fraseTendencia, tendencia } from "../motor/tendencia.ts";
 import { fraseNovos, sintomasNovos } from "../motor/novos.ts";
+import { mesAno, sintomasPersistentes } from "../motor/desde.ts";
 import { indice, navIndice } from "../motor/indice.ts";
 import { linkWhatsApp, recadoFamilia } from "../motor/recado.ts";
 import { cobertura, fraseCobertura, fraseSalvo } from "../motor/cobertura.ts";
@@ -365,6 +366,7 @@ function relatorio() {
   ${blocoPiora(regs)}
   ${blocoCicloMedio(regs)}
   ${blocoNovos(regs)}
+  ${blocoDesde(regs)}
   ${blocoTendencia(regs)}
   ${blocoImpacto(regs)}
   ${blocoRegularidade(av.ciclos, p)}
@@ -422,6 +424,17 @@ function blocoRemedio(ciclos: Parameters<typeof resumoAnalgesicos>[0], regs: Reg
   const colica = fraseColica(colicaResistente(regs));
   return `<section aria-labelledby="t-remedio"><h2 id="t-remedio">Remédio para dor</h2>
     <p>${esc(fraseAnalgesicos(r))}</p>${colica ? `<p class="aviso">${esc(colica)}</p>` : ""}</section>`;
+}
+
+/** Há quanto tempo cada sintoma aparece moderado ou forte, ciclo após ciclo. */
+function blocoDesde(regs: Registro[]) {
+  const p = sintomasPersistentes(regs);
+  if (!p.length) return "";
+  const itens = p
+    .map((s) => `<li><strong>${esc(s.nome)}</strong>: ${s.ciclos} ciclos seguidos, desde ${esc(mesAno(s.desde))}</li>`)
+    .join("");
+  return `<section aria-labelledby="t-desde"><h2 id="t-desde">Há quanto tempo</h2>
+    <p>Moderado ou forte em todos os ciclos recentes. É a resposta para "desde quando?" na consulta.</p><ul>${itens}</ul></section>`;
 }
 
 /** Sintoma que nunca tinha aparecido e surgiu nos últimos dois ciclos. */
