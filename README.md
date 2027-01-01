@@ -1,5 +1,7 @@
 # Não é só TPM
 
+**Use agora:** https://xdayne.github.io/nao-e-so-tpm/
+
 [![CI](https://github.com/xdayne/nao-e-so-tpm/actions/workflows/ci.yml/badge.svg)](https://github.com/xdayne/nao-e-so-tpm/actions/workflows/ci.yml)
 
 > Cólica que não passa, humor que vira do avesso, cansaço que não melhora.
